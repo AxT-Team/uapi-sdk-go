@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **Homepage** | Pointer to **string** | 仓库主页链接。 | [optional] 
 **Language** | Pointer to **string** | 主要语言。 | [optional] 
 **Languages** | Pointer to **map[string]int32** | 语言统计（键为语言名，值为代码字节数）。 | [optional] 
-**LatestRelease** | Pointer to [**NullableGetGithubRepo200ResponseLatestRelease**](GetGithubRepo200ResponseLatestRelease.md) |  | [optional] 
+**LatestRelease** | Pointer to [**GetGithubRepo200ResponseLatestRelease**](GetGithubRepo200ResponseLatestRelease.md) |  | [optional] 
 **License** | Pointer to **string** | 开源许可证名称。 | [optional] 
 **Maintainers** | Pointer to [**[]GetGithubRepo200ResponseCollaboratorsInner**](GetGithubRepo200ResponseCollaboratorsInner.md) | 维护者列表（根据默认分支近期提交推断）。 | [optional] 
 **OpenIssues** | Pointer to **int32** | 开放 Issue 数。 | [optional] 
@@ -98,16 +98,6 @@ SetCollaborators sets Collaborators field to given value.
 
 HasCollaborators returns a boolean if a field has been set.
 
-### SetCollaboratorsNil
-
-`func (o *GetGithubRepo200Response) SetCollaboratorsNil(b bool)`
-
- SetCollaboratorsNil sets the value for Collaborators to be an explicit nil
-
-### UnsetCollaborators
-`func (o *GetGithubRepo200Response) UnsetCollaborators()`
-
-UnsetCollaborators ensures that no value is present for Collaborators, not even an explicit nil
 ### GetCreatedAt
 
 `func (o *GetGithubRepo200Response) GetCreatedAt() time.Time`
@@ -408,16 +398,6 @@ SetLatestRelease sets LatestRelease field to given value.
 
 HasLatestRelease returns a boolean if a field has been set.
 
-### SetLatestReleaseNil
-
-`func (o *GetGithubRepo200Response) SetLatestReleaseNil(b bool)`
-
- SetLatestReleaseNil sets the value for LatestRelease to be an explicit nil
-
-### UnsetLatestRelease
-`func (o *GetGithubRepo200Response) UnsetLatestRelease()`
-
-UnsetLatestRelease ensures that no value is present for LatestRelease, not even an explicit nil
 ### GetLicense
 
 `func (o *GetGithubRepo200Response) GetLicense() string`

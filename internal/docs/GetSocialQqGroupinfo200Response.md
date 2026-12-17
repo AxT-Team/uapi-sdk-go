@@ -15,7 +15,8 @@ Name | Type | Description | Notes
 **GroupId** | Pointer to **string** | 群号 | [optional] 
 **GroupMemo** | Pointer to **string** | 群公告/简介（可选） | [optional] 
 **GroupName** | Pointer to **string** | 群名称 | [optional] 
-**JoinUrl** | Pointer to **string** | 加群链接（QR码URL） | [optional] 
+**JoinQrcode** | Pointer to **string** | 加群二维码图片 URL（内容同 &#x60;join_url&#x60;） | [optional] 
+**JoinUrl** | Pointer to **string** | 加群链接 | [optional] 
 **LastUpdated** | Pointer to **string** | 最后更新时间（ISO 8601格式） | [optional] 
 **MaxMemberCount** | Pointer to **int32** | 最大成员数 | [optional] 
 **MemberCount** | Pointer to **int32** | 当前成员数 | [optional] 
@@ -316,6 +317,31 @@ SetGroupName sets GroupName field to given value.
 `func (o *GetSocialQqGroupinfo200Response) HasGroupName() bool`
 
 HasGroupName returns a boolean if a field has been set.
+
+### GetJoinQrcode
+
+`func (o *GetSocialQqGroupinfo200Response) GetJoinQrcode() string`
+
+GetJoinQrcode returns the JoinQrcode field if non-nil, zero value otherwise.
+
+### GetJoinQrcodeOk
+
+`func (o *GetSocialQqGroupinfo200Response) GetJoinQrcodeOk() (*string, bool)`
+
+GetJoinQrcodeOk returns a tuple with the JoinQrcode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJoinQrcode
+
+`func (o *GetSocialQqGroupinfo200Response) SetJoinQrcode(v string)`
+
+SetJoinQrcode sets JoinQrcode field to given value.
+
+### HasJoinQrcode
+
+`func (o *GetSocialQqGroupinfo200Response) HasJoinQrcode() bool`
+
+HasJoinQrcode returns a boolean if a field has been set.
 
 ### GetJoinUrl
 

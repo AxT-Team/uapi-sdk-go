@@ -19,6 +19,8 @@ var _ MappedNullable = &GetNetworkWhois200ResponseOneOf1{}
 
 // GetNetworkWhois200ResponseOneOf1 ### JSON格式响应 当 `format=json` 时，`whois` 字段返回结构化的JSON对象。  > [!NOTE] > **注意**：返回的具体字段可能因域名注册局和隐私保护设置而异。某些敏感信息可能会被部分隐藏或标记为 `REDACTED FOR PRIVACY`。
 type GetNetworkWhois200ResponseOneOf1 struct {
+	// 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+	Registered *bool `json:"registered,omitempty"`
 	// 结构化 WHOIS 信息，返回经过解析的 JSON 对象，通常包含域名信息、注册商信息、注册人信息以及注册日期、更新时间、到期时间等字段。 有些字段会因域名注册局和隐私保护设置而有所不同噢。
 	Whois map[string]interface{} `json:"whois,omitempty"`
 }
@@ -38,6 +40,38 @@ func NewGetNetworkWhois200ResponseOneOf1() *GetNetworkWhois200ResponseOneOf1 {
 func NewGetNetworkWhois200ResponseOneOf1WithDefaults() *GetNetworkWhois200ResponseOneOf1 {
 	this := GetNetworkWhois200ResponseOneOf1{}
 	return &this
+}
+
+// GetRegistered returns the Registered field value if set, zero value otherwise.
+func (o *GetNetworkWhois200ResponseOneOf1) GetRegistered() bool {
+	if o == nil || IsNil(o.Registered) {
+		var ret bool
+		return ret
+	}
+	return *o.Registered
+}
+
+// GetRegisteredOk returns a tuple with the Registered field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetNetworkWhois200ResponseOneOf1) GetRegisteredOk() (*bool, bool) {
+	if o == nil || IsNil(o.Registered) {
+		return nil, false
+	}
+	return o.Registered, true
+}
+
+// HasRegistered returns a boolean if a field has been set.
+func (o *GetNetworkWhois200ResponseOneOf1) HasRegistered() bool {
+	if o != nil && !IsNil(o.Registered) {
+		return true
+	}
+
+	return false
+}
+
+// SetRegistered gets a reference to the given bool and assigns it to the Registered field.
+func (o *GetNetworkWhois200ResponseOneOf1) SetRegistered(v bool) {
+	o.Registered = &v
 }
 
 // GetWhois returns the Whois field value if set, zero value otherwise.
@@ -82,6 +116,9 @@ func (o GetNetworkWhois200ResponseOneOf1) MarshalJSON() ([]byte, error) {
 
 func (o GetNetworkWhois200ResponseOneOf1) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Registered) {
+		toSerialize["registered"] = o.Registered
+	}
 	if !IsNil(o.Whois) {
 		toSerialize["whois"] = o.Whois
 	}

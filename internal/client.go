@@ -53,6 +53,10 @@ type APIClient struct {
 
 	AIGCAPI *AIGCAPIService
 
+	AIModelsAPI *AIModelsAPIService
+
+	BillingAPI *BillingAPIService
+
 	ClipzyAPI *ClipzyAPIService
 
 	ConvertAPI *ConvertAPIService
@@ -60,6 +64,8 @@ type APIClient struct {
 	DailyAPI *DailyAPIService
 
 	DictionaryAPI *DictionaryAPIService
+
+	FoodAPI *FoodAPIService
 
 	GameAPI *GameAPIService
 
@@ -102,10 +108,13 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	// API Services
 	c.DefaultApi = (*DefaultApiService)(&c.common)
 	c.AIGCAPI = (*AIGCAPIService)(&c.common)
+	c.AIModelsAPI = (*AIModelsAPIService)(&c.common)
+	c.BillingAPI = (*BillingAPIService)(&c.common)
 	c.ClipzyAPI = (*ClipzyAPIService)(&c.common)
 	c.ConvertAPI = (*ConvertAPIService)(&c.common)
 	c.DailyAPI = (*DailyAPIService)(&c.common)
 	c.DictionaryAPI = (*DictionaryAPIService)(&c.common)
+	c.FoodAPI = (*FoodAPIService)(&c.common)
 	c.GameAPI = (*GameAPIService)(&c.common)
 	c.ImageAPI = (*ImageAPIService)(&c.common)
 	c.MiscAPI = (*MiscAPIService)(&c.common)

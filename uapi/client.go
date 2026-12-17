@@ -270,6 +270,59 @@ func (c *Client) doMultipart(method, path string, q map[string]string, body map[
 }
 
 // Facade by tag
+type AiAndModelsApi struct { c *Client }
+func (c *Client) AiAndModels() *AiAndModelsApi { return &AiAndModelsApi{c: c} }
+// 查询 AI 模型列表
+func (api *AiAndModelsApi) GetAiModels(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["q"]; ok { q["q"] = fmt.Sprint(v) }
+	if v, ok := args["provider"]; ok { q["provider"] = fmt.Sprint(v) }
+	if v, ok := args["type"]; ok { q["type"] = fmt.Sprint(v) }
+	if v, ok := args["modality"]; ok { q["modality"] = fmt.Sprint(v) }
+	if v, ok := args["capability"]; ok { q["capability"] = fmt.Sprint(v) }
+	if v, ok := args["sort"]; ok { q["sort"] = fmt.Sprint(v) }
+	if v, ok := args["order"]; ok { q["order"] = fmt.Sprint(v) }
+	if v, ok := args["page"]; ok { q["page"] = fmt.Sprint(v) }
+	if v, ok := args["limit"]; ok { q["limit"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/ai/models"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+type BillingApi struct { c *Client }
+func (c *Client) Billing() *BillingApi { return &BillingApi{c: c} }
+// 查询账户余额与配额快照
+func (api *BillingApi) GetBillingBalance(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/billing/balance"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
 type ClipzyZaiXianJianTieBanApi struct { c *Client }
 func (c *Client) ClipzyZaiXianJianTieBan() *ClipzyZaiXianJianTieBanApi { return &ClipzyZaiXianJianTieBanApi{c: c} }
 // 步骤2 (方法一): 获取加密数据
@@ -469,6 +522,7 @@ func (api *DictionaryApi) GetDictionaryLookup(args map[string]any) (any, error) 
 	var disableCache *bool
 	if v, ok := args["word"]; ok { q["word"] = fmt.Sprint(v) }
 	if v, ok := args["lang"]; ok { q["lang"] = fmt.Sprint(v) }
+	if v, ok := args["engine"]; ok { q["engine"] = fmt.Sprint(v) }
 	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
 	if v, ok := args["disableCache"]; ok {
 		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
@@ -483,6 +537,116 @@ func (api *DictionaryApi) GetDictionaryLookup(args map[string]any) (any, error) 
 		}
 	}
 	path := "/api/v1/dictionary/lookup"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 词典推荐语
+func (api *DictionaryApi) GetDictionarySuggest(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["q"]; ok { q["q"] = fmt.Sprint(v) }
+	if v, ok := args["limit"]; ok { q["limit"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/dictionary/suggest"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+type FoodApi struct { c *Client }
+func (c *Client) Food() *FoodApi { return &FoodApi{c: c} }
+// 食材搜索
+func (api *FoodApi) GetFoodIngredient(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["keyword"]; ok { q["keyword"] = fmt.Sprint(v) }
+	if v, ok := args["page"]; ok { q["page"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/food/ingredient"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 食材营养详情
+func (api *FoodApi) GetFoodIngredientDetail(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["name"]; ok { q["name"] = fmt.Sprint(v) }
+	if v, ok := args["code"]; ok { q["code"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/food/ingredient/detail"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 菜谱搜索
+func (api *FoodApi) GetFoodRecipe(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["keyword"]; ok { q["keyword"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/food/recipe"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 菜谱详情
+func (api *FoodApi) GetFoodRecipeDetail(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["id"]; ok { q["id"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/food/recipe/detail"
 	return api.c.do("GET", path, q, nil, disableCache)
 }
 type GameApi struct { c *Client }
@@ -505,6 +669,27 @@ func (api *GameApi) GetGameEpicFree(args map[string]any) (any, error) {
 		}
 	}
 	path := "/api/v1/game/epic-free"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 查询 MC 基岩版服务器
+func (api *GameApi) GetGameMinecraftBedrockstatus(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["server"]; ok { q["server"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/game/minecraft/bedrockstatus"
 	return api.c.do("GET", path, q, nil, disableCache)
 }
 // 查询 MC 曾用名
@@ -697,6 +882,7 @@ func (api *ImageApi) GetImageBingDaily(args map[string]any) (any, error) {
 	if v, ok := args["date"]; ok { q["date"] = fmt.Sprint(v) }
 	if v, ok := args["random"]; ok { q["random"] = fmt.Sprint(v) }
 	if v, ok := args["resolution"]; ok { q["resolution"] = fmt.Sprint(v) }
+	if v, ok := args["market"]; ok { q["market"] = fmt.Sprint(v) }
 	if v, ok := args["format"]; ok { q["format"] = fmt.Sprint(v) }
 	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
 	if v, ok := args["disableCache"]; ok {
@@ -886,6 +1072,38 @@ func (api *ImageApi) PostImageFrombase64(args map[string]any) (any, error) {
 		return api.c.do("POST", path, q, nil, disableCache)
 	}
 	return api.c.do("POST", path, q, body, disableCache)
+}
+// 图片抠图（背景移除）
+func (api *ImageApi) PostImageMatting(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/image/matting"
+	body := make(map[string]any)
+	if v, ok := args["background_color"]; ok { body["background_color"] = v }
+	if v, ok := args["feather_px"]; ok { body["feather_px"] = v }
+	if v, ok := args["file"]; ok { body["file"] = v }
+	if v, ok := args["image_base64"]; ok { body["image_base64"] = v }
+	if v, ok := args["image_name"]; ok { body["image_name"] = v }
+	if v, ok := args["jpeg_quality"]; ok { body["jpeg_quality"] = v }
+	if v, ok := args["model"]; ok { body["model"] = v }
+	if v, ok := args["out_format"]; ok { body["out_format"] = v }
+	if v, ok := args["output"]; ok { body["output"] = v }
+	if v, ok := args["threshold"]; ok { body["threshold"] = v }
+	if v, ok := args["url"]; ok { body["url"] = v }
+	return api.c.doMultipart("POST", path, q, body, disableCache, "file")
 }
 // 生成摸摸头GIF
 func (api *ImageApi) PostImageMotou(args map[string]any) (any, error) {
@@ -1094,6 +1312,7 @@ func (api *MiscApi) GetMiscHolidayCalendar(args map[string]any) (any, error) {
 	if v, ok := args["year"]; ok { q["year"] = fmt.Sprint(v) }
 	if v, ok := args["timezone"]; ok { q["timezone"] = fmt.Sprint(v) }
 	if v, ok := args["holiday_type"]; ok { q["holiday_type"] = fmt.Sprint(v) }
+	if v, ok := args["region"]; ok { q["region"] = fmt.Sprint(v) }
 	if v, ok := args["include_nearby"]; ok { q["include_nearby"] = fmt.Sprint(v) }
 	if v, ok := args["nearby_limit"]; ok { q["nearby_limit"] = fmt.Sprint(v) }
 	if v, ok := args["exclude_past"]; ok { q["exclude_past"] = fmt.Sprint(v) }
@@ -1322,6 +1541,7 @@ func (api *MiscApi) GetMiscTrackingQuery(args map[string]any) (any, error) {
 	if v, ok := args["tracking_number"]; ok { q["tracking_number"] = fmt.Sprint(v) }
 	if v, ok := args["carrier_code"]; ok { q["carrier_code"] = fmt.Sprint(v) }
 	if v, ok := args["phone"]; ok { q["phone"] = fmt.Sprint(v) }
+	if v, ok := args["refresh"]; ok { q["refresh"] = fmt.Sprint(v) }
 	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
 	if v, ok := args["disableCache"]; ok {
 		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
@@ -1678,6 +1898,73 @@ func (api *PoemApi) GetSaying(args map[string]any) (any, error) {
 	path := "/api/v1/saying"
 	return api.c.do("GET", path, q, nil, disableCache)
 }
+// 每日一言
+func (api *PoemApi) GetSayingDaily(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["source"]; ok { q["source"] = fmt.Sprint(v) }
+	if v, ok := args["category"]; ok { q["category"] = fmt.Sprint(v) }
+	if v, ok := args["tag"]; ok { q["tag"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/saying/daily"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 一言语料库目录
+func (api *PoemApi) GetSayingList(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["source"]; ok { q["source"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/saying/list"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 按当前时段推荐一言
+func (api *PoemApi) GetSayingMoment(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["source"]; ok { q["source"] = fmt.Sprint(v) }
+	if v, ok := args["category"]; ok { q["category"] = fmt.Sprint(v) }
+	if v, ok := args["tag"]; ok { q["tag"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/saying/moment"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
 // 一言（随机/每日/场景/此刻）
 func (api *PoemApi) GetSayingRandom(args map[string]any) (any, error) {
 	q := map[string]string{}
@@ -1702,6 +1989,59 @@ func (api *PoemApi) GetSayingRandom(args map[string]any) (any, error) {
 	}
 	path := "/api/v1/saying/random"
 	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 按场景推荐一言
+func (api *PoemApi) GetSayingRecommend(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["scene"]; ok { q["scene"] = fmt.Sprint(v) }
+	if v, ok := args["source"]; ok { q["source"] = fmt.Sprint(v) }
+	if v, ok := args["category"]; ok { q["category"] = fmt.Sprint(v) }
+	if v, ok := args["tag"]; ok { q["tag"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/saying/recommend"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 按文本关键词匹配一言
+func (api *PoemApi) PostSayingMatch(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/saying/match"
+	body := make(map[string]any)
+	if v, ok := args["category"]; ok { body["category"] = v }
+	if v, ok := args["limit"]; ok { body["limit"] = v }
+	if v, ok := args["source"]; ok { body["source"] = v }
+	if v, ok := args["tag"]; ok { body["tag"] = v }
+	if v, ok := args["text"]; ok { body["text"] = v }
+	if len(body) == 0 {
+		return api.c.do("POST", path, q, nil, disableCache)
+	}
+	return api.c.do("POST", path, q, body, disableCache)
 }
 type RandomApi struct { c *Client }
 func (c *Client) Random() *RandomApi { return &RandomApi{c: c} }
@@ -2003,6 +2343,47 @@ func (api *SocialApi) GetSocialQqUserinfo(args map[string]any) (any, error) {
 }
 type StatusApi struct { c *Client }
 func (c *Client) Status() *StatusApi { return &StatusApi{c: c} }
+// 获取应用版本信息
+func (api *StatusApi) GetStatusInfo(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/status/info"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
+// 获取公开状态概览
+func (api *StatusApi) GetStatusOverview(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["days"]; ok { q["days"] = fmt.Sprint(v) }
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/status/overview"
+	return api.c.do("GET", path, q, nil, disableCache)
+}
 // 限流状态
 func (api *StatusApi) GetStatusRatelimit(args map[string]any) (any, error) {
 	q := map[string]string{}
@@ -2579,6 +2960,38 @@ func (api *WebparseApi) PostWebTomarkdownAsync(args map[string]any) (any, error)
 	path := "/api/v1/web/tomarkdown/async"
 	return api.c.do("POST", path, q, nil, disableCache)
 }
+type DaiMaZhiXingApi struct { c *Client }
+func (c *Client) DaiMaZhiXing() *DaiMaZhiXingApi { return &DaiMaZhiXingApi{c: c} }
+// 在线运行代码
+func (api *DaiMaZhiXingApi) PostExecutionRun(args map[string]any) (any, error) {
+	q := map[string]string{}
+	var disableCache *bool
+	if v, ok := args["_t"]; ok { q["_t"] = fmt.Sprint(v) }
+	if v, ok := args["disableCache"]; ok {
+		if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+			disableCache = &parsed
+		}
+	}
+	if disableCache == nil {
+		if v, ok := args["disable_cache"]; ok {
+			if parsed, parsedOK := parseOptionalBool(v); parsedOK {
+				disableCache = &parsed
+			}
+		}
+	}
+	path := "/api/v1/execution/run"
+	body := make(map[string]any)
+	if v, ok := args["code"]; ok { body["code"] = v }
+	if v, ok := args["language"]; ok { body["language"] = v }
+	if v, ok := args["network"]; ok { body["network"] = v }
+	if v, ok := args["packs"]; ok { body["packs"] = v }
+	if v, ok := args["stdin"]; ok { body["stdin"] = v }
+	if v, ok := args["timeout_ms"]; ok { body["timeout_ms"] = v }
+	if len(body) == 0 {
+		return api.c.do("POST", path, q, nil, disableCache)
+	}
+	return api.c.do("POST", path, q, body, disableCache)
+}
 type MinGanCiShiBieApi struct { c *Client }
 func (c *Client) MinGanCiShiBie() *MinGanCiShiBieApi { return &MinGanCiShiBieApi{c: c} }
 // 敏感词分析 (GET)
@@ -2621,6 +3034,7 @@ func (api *MinGanCiShiBieApi) PostSensitiveWordAnalyze(args map[string]any) (any
 	}
 	path := "/api/v1/sensitive-word/analyze"
 	body := make(map[string]any)
+	if v, ok := args["keyword"]; ok { body["keyword"] = v }
 	if v, ok := args["keywords"]; ok { body["keywords"] = v }
 	if len(body) == 0 {
 		return api.c.do("POST", path, q, nil, disableCache)

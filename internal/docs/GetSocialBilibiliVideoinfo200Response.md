@@ -35,7 +35,7 @@ Name | Type | Description | Notes
 **Tid** | Pointer to **float32** | 视频所属的子分区 ID。 | [optional] 
 **Title** | Pointer to **string** | 稿件的标题。 | [optional] 
 **Tname** | Pointer to **string** | 视频所属的子分区名称。 | [optional] 
-**UgcSeason** | Pointer to [**NullableGetSocialBilibiliVideoinfo200ResponseUgcSeason**](GetSocialBilibiliVideoinfo200ResponseUgcSeason.md) |  | [optional] 
+**UgcSeason** | Pointer to [**GetSocialBilibiliVideoinfo200ResponseUgcSeason**](GetSocialBilibiliVideoinfo200ResponseUgcSeason.md) |  | [optional] 
 **Videos** | Pointer to **float32** | 稿件分P总数。如果是单P视频，则为1。 | [optional] 
 
 ## Methods
@@ -857,16 +857,6 @@ SetUgcSeason sets UgcSeason field to given value.
 
 HasUgcSeason returns a boolean if a field has been set.
 
-### SetUgcSeasonNil
-
-`func (o *GetSocialBilibiliVideoinfo200Response) SetUgcSeasonNil(b bool)`
-
- SetUgcSeasonNil sets the value for UgcSeason to be an explicit nil
-
-### UnsetUgcSeason
-`func (o *GetSocialBilibiliVideoinfo200Response) UnsetUgcSeason()`
-
-UnsetUgcSeason ensures that no value is present for UgcSeason, not even an explicit nil
 ### GetVideos
 
 `func (o *GetSocialBilibiliVideoinfo200Response) GetVideos() float32`

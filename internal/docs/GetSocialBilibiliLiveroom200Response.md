@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **Keyframe** | Pointer to **string** | 关键帧封面图链接。 | [optional] 
 **LiveStatus** | Pointer to **float32** | 直播状态。0:未开播, 1:直播中, 2:轮播中。 | [optional] 
 **LiveTime** | Pointer to **string** | 本次直播开始的时间，格式为 &#x60;YYYY-MM-DD HH:mm:ss&#x60;。如果未开播，则为空字符串。 | [optional] 
-**NewPendants** | Pointer to [**NullableGetSocialBilibiliLiveroom200ResponseNewPendants**](GetSocialBilibiliLiveroom200ResponseNewPendants.md) |  | [optional] 
+**NewPendants** | Pointer to [**GetSocialBilibiliLiveroom200ResponseNewPendants**](GetSocialBilibiliLiveroom200ResponseNewPendants.md) |  | [optional] 
 **Online** | Pointer to **float32** | 直播间当前的人气值（对应你文档里的 PopularValue，不代表真实在线人数）。 | [optional] 
 **ParentAreaId** | Pointer to **float32** | 父分区 ID。 | [optional] 
 **ParentAreaName** | Pointer to **string** | 父分区名称。 | [optional] 
@@ -319,16 +319,6 @@ SetNewPendants sets NewPendants field to given value.
 
 HasNewPendants returns a boolean if a field has been set.
 
-### SetNewPendantsNil
-
-`func (o *GetSocialBilibiliLiveroom200Response) SetNewPendantsNil(b bool)`
-
- SetNewPendantsNil sets the value for NewPendants to be an explicit nil
-
-### UnsetNewPendants
-`func (o *GetSocialBilibiliLiveroom200Response) UnsetNewPendants()`
-
-UnsetNewPendants ensures that no value is present for NewPendants, not even an explicit nil
 ### GetOnline
 
 `func (o *GetSocialBilibiliLiveroom200Response) GetOnline() float32`

@@ -53,12 +53,12 @@ type GetSocialQqUserinfo200Response struct {
 	// QQ号
 	Qq *string `json:"qq,omitempty"`
 	// QQ等级。用户隐藏时返回 null
-	QqLevel NullableInt32 `json:"qq_level,omitempty"`
-	// 注册时间（ISO 8601格式）
+	QqLevel interface{} `json:"qq_level,omitempty"`
+	// QQ 注册时间（ISO 8601 格式）
 	RegTime *string `json:"reg_time,omitempty"`
 	// 性别
 	Sex *string `json:"sex,omitempty"`
-	// 腾讯影视会员等级（可选）
+	// 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
 	VideoVipLevel *int32 `json:"video_vip_level,omitempty"`
 	// VIP等级
 	VipLevel *int32 `json:"vip_level,omitempty"`
@@ -632,45 +632,36 @@ func (o *GetSocialQqUserinfo200Response) SetQq(v string) {
 }
 
 // GetQqLevel returns the QqLevel field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialQqUserinfo200Response) GetQqLevel() int32 {
-	if o == nil || IsNil(o.QqLevel.Get()) {
-		var ret int32
+func (o *GetSocialQqUserinfo200Response) GetQqLevel() interface{} {
+	if o == nil {
+		var ret interface{}
 		return ret
 	}
-	return *o.QqLevel.Get()
+	return o.QqLevel
 }
 
 // GetQqLevelOk returns a tuple with the QqLevel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialQqUserinfo200Response) GetQqLevelOk() (*int32, bool) {
-	if o == nil {
+func (o *GetSocialQqUserinfo200Response) GetQqLevelOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.QqLevel) {
 		return nil, false
 	}
-	return o.QqLevel.Get(), o.QqLevel.IsSet()
+	return &o.QqLevel, true
 }
 
 // HasQqLevel returns a boolean if a field has been set.
 func (o *GetSocialQqUserinfo200Response) HasQqLevel() bool {
-	if o != nil && o.QqLevel.IsSet() {
+	if o != nil && !IsNil(o.QqLevel) {
 		return true
 	}
 
 	return false
 }
 
-// SetQqLevel gets a reference to the given NullableInt32 and assigns it to the QqLevel field.
-func (o *GetSocialQqUserinfo200Response) SetQqLevel(v int32) {
-	o.QqLevel.Set(&v)
-}
-// SetQqLevelNil sets the value for QqLevel to be an explicit nil
-func (o *GetSocialQqUserinfo200Response) SetQqLevelNil() {
-	o.QqLevel.Set(nil)
-}
-
-// UnsetQqLevel ensures that no value is present for QqLevel, not even an explicit nil
-func (o *GetSocialQqUserinfo200Response) UnsetQqLevel() {
-	o.QqLevel.Unset()
+// SetQqLevel gets a reference to the given interface{} and assigns it to the QqLevel field.
+func (o *GetSocialQqUserinfo200Response) SetQqLevel(v interface{}) {
+	o.QqLevel = v
 }
 
 // GetRegTime returns the RegTime field value if set, zero value otherwise.
@@ -958,8 +949,8 @@ func (o GetSocialQqUserinfo200Response) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Qq) {
 		toSerialize["qq"] = o.Qq
 	}
-	if o.QqLevel.IsSet() {
-		toSerialize["qq_level"] = o.QqLevel.Get()
+	if o.QqLevel != nil {
+		toSerialize["qq_level"] = o.QqLevel
 	}
 	if !IsNil(o.RegTime) {
 		toSerialize["reg_time"] = o.RegTime

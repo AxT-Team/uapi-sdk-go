@@ -17,7 +17,7 @@ import (
 // checks if the GetWebTomarkdownAsyncStatus200ResponseAnyOf1 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GetWebTomarkdownAsyncStatus200ResponseAnyOf1{}
 
-// GetWebTomarkdownAsyncStatus200ResponseAnyOf1 struct for GetWebTomarkdownAsyncStatus200ResponseAnyOf1
+// GetWebTomarkdownAsyncStatus200ResponseAnyOf1 任务处理中
 type GetWebTomarkdownAsyncStatus200ResponseAnyOf1 struct {
 	CreatedAt *string `json:"created_at,omitempty"`
 	Elapsed *float32 `json:"elapsed,omitempty"`

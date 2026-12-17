@@ -17,14 +17,14 @@ import (
 // checks if the GetMiscHotboard200ResponseOneOf type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GetMiscHotboard200ResponseOneOf{}
 
-// GetMiscHotboard200ResponseOneOf struct for GetMiscHotboard200ResponseOneOf
+// GetMiscHotboard200ResponseOneOf 默认模式 / 时光机模式
 type GetMiscHotboard200ResponseOneOf struct {
 	// 热榜条目列表。
 	List []GetMiscHotboard200ResponseOneOfListInner `json:"list,omitempty"`
 	// 时光机模式返回的快照实际时间戳（毫秒）。当前热榜模式下通常不返回。
 	SnapshotTime *int32 `json:"snapshot_time,omitempty"`
 	Type *string `json:"type,omitempty"`
-	// 热榜更新时间。时光机模式下对应返回快照的更新时间。
+	// 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
 	UpdateTime *string `json:"update_time,omitempty"`
 }
 

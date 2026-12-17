@@ -31,6 +31,8 @@ type GetMiscHolidayCalendar200ResponseQuery struct {
 	Month *string `json:"month,omitempty"`
 	// 前后最近节日返回数量上限。
 	NearbyLimit *int32 `json:"nearby_limit,omitempty"`
+	// 节假日地区：CN（中国大陆）或 HK（香港）。
+	Region *string `json:"region,omitempty"`
 	// 实际生效的时区。
 	Timezone *string `json:"timezone,omitempty"`
 	// 年视图查询参数。year 模式下为 YYYY，其余模式下为空字符串。
@@ -246,6 +248,38 @@ func (o *GetMiscHolidayCalendar200ResponseQuery) SetNearbyLimit(v int32) {
 	o.NearbyLimit = &v
 }
 
+// GetRegion returns the Region field value if set, zero value otherwise.
+func (o *GetMiscHolidayCalendar200ResponseQuery) GetRegion() string {
+	if o == nil || IsNil(o.Region) {
+		var ret string
+		return ret
+	}
+	return *o.Region
+}
+
+// GetRegionOk returns a tuple with the Region field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetMiscHolidayCalendar200ResponseQuery) GetRegionOk() (*string, bool) {
+	if o == nil || IsNil(o.Region) {
+		return nil, false
+	}
+	return o.Region, true
+}
+
+// HasRegion returns a boolean if a field has been set.
+func (o *GetMiscHolidayCalendar200ResponseQuery) HasRegion() bool {
+	if o != nil && !IsNil(o.Region) {
+		return true
+	}
+
+	return false
+}
+
+// SetRegion gets a reference to the given string and assigns it to the Region field.
+func (o *GetMiscHolidayCalendar200ResponseQuery) SetRegion(v string) {
+	o.Region = &v
+}
+
 // GetTimezone returns the Timezone field value if set, zero value otherwise.
 func (o *GetMiscHolidayCalendar200ResponseQuery) GetTimezone() string {
 	if o == nil || IsNil(o.Timezone) {
@@ -337,6 +371,9 @@ func (o GetMiscHolidayCalendar200ResponseQuery) ToMap() (map[string]interface{},
 	}
 	if !IsNil(o.NearbyLimit) {
 		toSerialize["nearby_limit"] = o.NearbyLimit
+	}
+	if !IsNil(o.Region) {
+		toSerialize["region"] = o.Region
 	}
 	if !IsNil(o.Timezone) {
 		toSerialize["timezone"] = o.Timezone

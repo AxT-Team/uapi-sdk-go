@@ -39,7 +39,7 @@ type GetSocialBilibiliLiveroom200Response struct {
 	LiveStatus *float32 `json:"live_status,omitempty"`
 	// 本次直播开始的时间，格式为 `YYYY-MM-DD HH:mm:ss`。如果未开播，则为空字符串。
 	LiveTime *string `json:"live_time,omitempty"`
-	NewPendants NullableGetSocialBilibiliLiveroom200ResponseNewPendants `json:"new_pendants,omitempty"`
+	NewPendants *GetSocialBilibiliLiveroom200ResponseNewPendants `json:"new_pendants,omitempty"`
 	// 直播间当前的人气值（对应你文档里的 PopularValue，不代表真实在线人数）。
 	Online *float32 `json:"online,omitempty"`
 	// 父分区 ID。
@@ -397,46 +397,36 @@ func (o *GetSocialBilibiliLiveroom200Response) SetLiveTime(v string) {
 	o.LiveTime = &v
 }
 
-// GetNewPendants returns the NewPendants field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetNewPendants returns the NewPendants field value if set, zero value otherwise.
 func (o *GetSocialBilibiliLiveroom200Response) GetNewPendants() GetSocialBilibiliLiveroom200ResponseNewPendants {
-	if o == nil || IsNil(o.NewPendants.Get()) {
+	if o == nil || IsNil(o.NewPendants) {
 		var ret GetSocialBilibiliLiveroom200ResponseNewPendants
 		return ret
 	}
-	return *o.NewPendants.Get()
+	return *o.NewPendants
 }
 
 // GetNewPendantsOk returns a tuple with the NewPendants field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetSocialBilibiliLiveroom200Response) GetNewPendantsOk() (*GetSocialBilibiliLiveroom200ResponseNewPendants, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.NewPendants) {
 		return nil, false
 	}
-	return o.NewPendants.Get(), o.NewPendants.IsSet()
+	return o.NewPendants, true
 }
 
 // HasNewPendants returns a boolean if a field has been set.
 func (o *GetSocialBilibiliLiveroom200Response) HasNewPendants() bool {
-	if o != nil && o.NewPendants.IsSet() {
+	if o != nil && !IsNil(o.NewPendants) {
 		return true
 	}
 
 	return false
 }
 
-// SetNewPendants gets a reference to the given NullableGetSocialBilibiliLiveroom200ResponseNewPendants and assigns it to the NewPendants field.
+// SetNewPendants gets a reference to the given GetSocialBilibiliLiveroom200ResponseNewPendants and assigns it to the NewPendants field.
 func (o *GetSocialBilibiliLiveroom200Response) SetNewPendants(v GetSocialBilibiliLiveroom200ResponseNewPendants) {
-	o.NewPendants.Set(&v)
-}
-// SetNewPendantsNil sets the value for NewPendants to be an explicit nil
-func (o *GetSocialBilibiliLiveroom200Response) SetNewPendantsNil() {
-	o.NewPendants.Set(nil)
-}
-
-// UnsetNewPendants ensures that no value is present for NewPendants, not even an explicit nil
-func (o *GetSocialBilibiliLiveroom200Response) UnsetNewPendants() {
-	o.NewPendants.Unset()
+	o.NewPendants = &v
 }
 
 // GetOnline returns the Online field value if set, zero value otherwise.
@@ -767,8 +757,8 @@ func (o GetSocialBilibiliLiveroom200Response) ToMap() (map[string]interface{}, e
 	if !IsNil(o.LiveTime) {
 		toSerialize["live_time"] = o.LiveTime
 	}
-	if o.NewPendants.IsSet() {
-		toSerialize["new_pendants"] = o.NewPendants.Get()
+	if !IsNil(o.NewPendants) {
+		toSerialize["new_pendants"] = o.NewPendants
 	}
 	if !IsNil(o.Online) {
 		toSerialize["online"] = o.Online

@@ -265,13 +265,186 @@ func (a *DefaultApiService) GetSensitiveWordAnalyzeQueryExecute(r ApiGetSensitiv
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiPostExecutionRunRequest struct {
+	ctx context.Context
+	ApiService *DefaultApiService
+	postExecutionRunRequest *PostExecutionRunRequest
+}
+
+// 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。
+func (r ApiPostExecutionRunRequest) PostExecutionRunRequest(postExecutionRunRequest PostExecutionRunRequest) ApiPostExecutionRunRequest {
+	r.postExecutionRunRequest = &postExecutionRunRequest
+	return r
+}
+
+func (r ApiPostExecutionRunRequest) Execute() (*PostExecutionRun200Response, *http.Response, error) {
+	return r.ApiService.PostExecutionRunExecute(r)
+}
+
+/*
+PostExecutionRun 在线运行代码
+
+想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。
+
+## 功能概述
+提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（`stdout`）、标准错误（`stderr`）以及程序的运行耗时和退出状态。
+
+**灵活的输入控制**
+你可以通过 `stdin` 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。
+
+**安全受控的网络策略**
+代码默认在断网的封闭环境下运行（`offline` 模式）。如果用户的代码需要拉取外部数据，你可以开启 `public` 模式，并严格限制允许访问的公网主机（如 `api.github.com`）和端口，从根源上杜绝恶意网络探测；也可以使用 `internal` 模式自由访问网络。
+
+**第三方库运行包**
+通过 `packs` 参数可以为代码加载常用第三方库（如 Python 的 `requests`、Node 的 `axios` 等），开箱即用，无需安装。
+
+## 使用须知
+> [!IMPORTANT]
+> 接口返回 HTTP `200` 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 `status` 字段来判断结果（`success` 为成功，其余可能为 `compile_error`、`runtime_error` 或 `timeout`）。
+
+**容量限制**：
+- 传入的源代码（`code`）以及标准输入（`stdin`）最大均不可超过 65536 字节（按 UTF-8 编码计算）。
+- 执行超时时间最高可设置为 30000 毫秒（30秒）。
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiPostExecutionRunRequest
+*/
+func (a *DefaultApiService) PostExecutionRun(ctx context.Context) ApiPostExecutionRunRequest {
+	return ApiPostExecutionRunRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return PostExecutionRun200Response
+func (a *DefaultApiService) PostExecutionRunExecute(r ApiPostExecutionRunRequest) (*PostExecutionRun200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *PostExecutionRun200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultApiService.PostExecutionRun")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/execution/run"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.postExecutionRunRequest == nil {
+		return localVarReturnValue, nil, reportError("postExecutionRunRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.postExecutionRunRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v PostExecutionRun400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 413 {
+			var v PostExecutionRun413Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v PostExecutionRun503Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 504 {
+			var v PostExecutionRun504Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiPostSearchAggregateRequest struct {
 	ctx context.Context
 	ApiService *DefaultApiService
 	postSearchAggregateRequest *PostSearchAggregateRequest
 }
 
-// 
 func (r ApiPostSearchAggregateRequest) PostSearchAggregateRequest(postSearchAggregateRequest PostSearchAggregateRequest) ApiPostSearchAggregateRequest {
 	r.postSearchAggregateRequest = &postSearchAggregateRequest
 	return r
@@ -437,7 +610,7 @@ type ApiPostSensitiveWordAnalyzeRequest struct {
 	postSensitiveWordAnalyzeRequest *PostSensitiveWordAnalyzeRequest
 }
 
-// 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+// 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。
 func (r ApiPostSensitiveWordAnalyzeRequest) PostSensitiveWordAnalyzeRequest(postSensitiveWordAnalyzeRequest PostSensitiveWordAnalyzeRequest) ApiPostSensitiveWordAnalyzeRequest {
 	r.postSensitiveWordAnalyzeRequest = &postSensitiveWordAnalyzeRequest
 	return r
@@ -469,7 +642,7 @@ PostSensitiveWordAnalyze 分析敏感词
 | `results` | array | 分析结果对象的数组。 |
 | `results[].k` | string | 您在请求中提供的原始关键词。 |
 | `results[].label` | string | 核心判断字段：`sensitive`(敏感)、`normal`(正常)。 |
-| `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)。 |
+| `results[].category` | string | 风险分类：`safe`(安全)、`threat`(威胁)、`porn`(色情)、`fraud`(欺诈)、`insult`(辱骂)、`political`(政治敏感)。 |
 | `results[].confidence` | number | 当前分类的置信度，范围0.0到1.0。 |
 | `total` | integer | 本次请求成功分析的关键词总数。 |
       
@@ -707,6 +880,17 @@ func (a *DefaultApiService) PostSensitiveWordQuickCheckExecute(r ApiPostSensitiv
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
 			var v PostTextAnalyze400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 413 {
+			var v PostSensitiveWordQuickCheck413Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

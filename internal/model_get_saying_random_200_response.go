@@ -18,21 +18,21 @@ import (
 
 // GetSayingRandom200Response - struct for GetSayingRandom200Response
 type GetSayingRandom200Response struct {
-	DailyRecommendMoment *DailyRecommendMoment
-	Random *Random
+	GetSayingRandom200ResponseOneOf *GetSayingRandom200ResponseOneOf
+	GetSayingRandom200ResponseOneOf1 *GetSayingRandom200ResponseOneOf1
 }
 
-// DailyRecommendMomentAsGetSayingRandom200Response is a convenience function that returns DailyRecommendMoment wrapped in GetSayingRandom200Response
-func DailyRecommendMomentAsGetSayingRandom200Response(v *DailyRecommendMoment) GetSayingRandom200Response {
+// GetSayingRandom200ResponseOneOfAsGetSayingRandom200Response is a convenience function that returns GetSayingRandom200ResponseOneOf wrapped in GetSayingRandom200Response
+func GetSayingRandom200ResponseOneOfAsGetSayingRandom200Response(v *GetSayingRandom200ResponseOneOf) GetSayingRandom200Response {
 	return GetSayingRandom200Response{
-		DailyRecommendMoment: v,
+		GetSayingRandom200ResponseOneOf: v,
 	}
 }
 
-// RandomAsGetSayingRandom200Response is a convenience function that returns Random wrapped in GetSayingRandom200Response
-func RandomAsGetSayingRandom200Response(v *Random) GetSayingRandom200Response {
+// GetSayingRandom200ResponseOneOf1AsGetSayingRandom200Response is a convenience function that returns GetSayingRandom200ResponseOneOf1 wrapped in GetSayingRandom200Response
+func GetSayingRandom200ResponseOneOf1AsGetSayingRandom200Response(v *GetSayingRandom200ResponseOneOf1) GetSayingRandom200Response {
 	return GetSayingRandom200Response{
-		Random: v,
+		GetSayingRandom200ResponseOneOf1: v,
 	}
 }
 
@@ -41,44 +41,44 @@ func RandomAsGetSayingRandom200Response(v *Random) GetSayingRandom200Response {
 func (dst *GetSayingRandom200Response) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into DailyRecommendMoment
-	err = newStrictDecoder(data).Decode(&dst.DailyRecommendMoment)
+	// try to unmarshal data into GetSayingRandom200ResponseOneOf
+	err = newStrictDecoder(data).Decode(&dst.GetSayingRandom200ResponseOneOf)
 	if err == nil {
-		jsonDailyRecommendMoment, _ := json.Marshal(dst.DailyRecommendMoment)
-		if string(jsonDailyRecommendMoment) == "{}" { // empty struct
-			dst.DailyRecommendMoment = nil
+		jsonGetSayingRandom200ResponseOneOf, _ := json.Marshal(dst.GetSayingRandom200ResponseOneOf)
+		if string(jsonGetSayingRandom200ResponseOneOf) == "{}" { // empty struct
+			dst.GetSayingRandom200ResponseOneOf = nil
 		} else {
-			if err = validator.Validate(dst.DailyRecommendMoment); err != nil {
-				dst.DailyRecommendMoment = nil
+			if err = validator.Validate(dst.GetSayingRandom200ResponseOneOf); err != nil {
+				dst.GetSayingRandom200ResponseOneOf = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.DailyRecommendMoment = nil
+		dst.GetSayingRandom200ResponseOneOf = nil
 	}
 
-	// try to unmarshal data into Random
-	err = newStrictDecoder(data).Decode(&dst.Random)
+	// try to unmarshal data into GetSayingRandom200ResponseOneOf1
+	err = newStrictDecoder(data).Decode(&dst.GetSayingRandom200ResponseOneOf1)
 	if err == nil {
-		jsonRandom, _ := json.Marshal(dst.Random)
-		if string(jsonRandom) == "{}" { // empty struct
-			dst.Random = nil
+		jsonGetSayingRandom200ResponseOneOf1, _ := json.Marshal(dst.GetSayingRandom200ResponseOneOf1)
+		if string(jsonGetSayingRandom200ResponseOneOf1) == "{}" { // empty struct
+			dst.GetSayingRandom200ResponseOneOf1 = nil
 		} else {
-			if err = validator.Validate(dst.Random); err != nil {
-				dst.Random = nil
+			if err = validator.Validate(dst.GetSayingRandom200ResponseOneOf1); err != nil {
+				dst.GetSayingRandom200ResponseOneOf1 = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.Random = nil
+		dst.GetSayingRandom200ResponseOneOf1 = nil
 	}
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.DailyRecommendMoment = nil
-		dst.Random = nil
+		dst.GetSayingRandom200ResponseOneOf = nil
+		dst.GetSayingRandom200ResponseOneOf1 = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(GetSayingRandom200Response)")
 	} else if match == 1 {
@@ -90,12 +90,12 @@ func (dst *GetSayingRandom200Response) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src GetSayingRandom200Response) MarshalJSON() ([]byte, error) {
-	if src.DailyRecommendMoment != nil {
-		return json.Marshal(&src.DailyRecommendMoment)
+	if src.GetSayingRandom200ResponseOneOf != nil {
+		return json.Marshal(&src.GetSayingRandom200ResponseOneOf)
 	}
 
-	if src.Random != nil {
-		return json.Marshal(&src.Random)
+	if src.GetSayingRandom200ResponseOneOf1 != nil {
+		return json.Marshal(&src.GetSayingRandom200ResponseOneOf1)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -106,12 +106,12 @@ func (obj *GetSayingRandom200Response) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
-	if obj.DailyRecommendMoment != nil {
-		return obj.DailyRecommendMoment
+	if obj.GetSayingRandom200ResponseOneOf != nil {
+		return obj.GetSayingRandom200ResponseOneOf
 	}
 
-	if obj.Random != nil {
-		return obj.Random
+	if obj.GetSayingRandom200ResponseOneOf1 != nil {
+		return obj.GetSayingRandom200ResponseOneOf1
 	}
 
 	// all schemas are nil
@@ -120,12 +120,12 @@ func (obj *GetSayingRandom200Response) GetActualInstance() (interface{}) {
 
 // Get the actual instance value
 func (obj GetSayingRandom200Response) GetActualInstanceValue() (interface{}) {
-	if obj.DailyRecommendMoment != nil {
-		return *obj.DailyRecommendMoment
+	if obj.GetSayingRandom200ResponseOneOf != nil {
+		return *obj.GetSayingRandom200ResponseOneOf
 	}
 
-	if obj.Random != nil {
-		return *obj.Random
+	if obj.GetSayingRandom200ResponseOneOf1 != nil {
+		return *obj.GetSayingRandom200ResponseOneOf1
 	}
 
 	// all schemas are nil

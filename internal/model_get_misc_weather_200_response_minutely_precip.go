@@ -17,10 +17,12 @@ import (
 // checks if the GetMiscWeather200ResponseMinutelyPrecip type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GetMiscWeather200ResponseMinutelyPrecip{}
 
-// GetMiscWeather200ResponseMinutelyPrecip 分钟级降水预报（minutely=true 时返回，仅国内城市可用，精确到2分钟）
+// GetMiscWeather200ResponseMinutelyPrecip 分钟级降水预报（minutely=true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
 type GetMiscWeather200ResponseMinutelyPrecip struct {
-	// 精确到2分钟的数据点
+	// 分钟级降水数据点，相邻点间隔见 granularity_minutes
 	Data []GetMiscWeather200ResponseMinutelyPrecipDataInner `json:"data,omitempty"`
+	// 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+	GranularityMinutes *float32 `json:"granularity_minutes,omitempty"`
 	// 降水描述
 	Summary *string `json:"summary,omitempty"`
 	// 更新时间
@@ -74,6 +76,38 @@ func (o *GetMiscWeather200ResponseMinutelyPrecip) HasData() bool {
 // SetData gets a reference to the given []GetMiscWeather200ResponseMinutelyPrecipDataInner and assigns it to the Data field.
 func (o *GetMiscWeather200ResponseMinutelyPrecip) SetData(v []GetMiscWeather200ResponseMinutelyPrecipDataInner) {
 	o.Data = v
+}
+
+// GetGranularityMinutes returns the GranularityMinutes field value if set, zero value otherwise.
+func (o *GetMiscWeather200ResponseMinutelyPrecip) GetGranularityMinutes() float32 {
+	if o == nil || IsNil(o.GranularityMinutes) {
+		var ret float32
+		return ret
+	}
+	return *o.GranularityMinutes
+}
+
+// GetGranularityMinutesOk returns a tuple with the GranularityMinutes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetMiscWeather200ResponseMinutelyPrecip) GetGranularityMinutesOk() (*float32, bool) {
+	if o == nil || IsNil(o.GranularityMinutes) {
+		return nil, false
+	}
+	return o.GranularityMinutes, true
+}
+
+// HasGranularityMinutes returns a boolean if a field has been set.
+func (o *GetMiscWeather200ResponseMinutelyPrecip) HasGranularityMinutes() bool {
+	if o != nil && !IsNil(o.GranularityMinutes) {
+		return true
+	}
+
+	return false
+}
+
+// SetGranularityMinutes gets a reference to the given float32 and assigns it to the GranularityMinutes field.
+func (o *GetMiscWeather200ResponseMinutelyPrecip) SetGranularityMinutes(v float32) {
+	o.GranularityMinutes = &v
 }
 
 // GetSummary returns the Summary field value if set, zero value otherwise.
@@ -152,6 +186,9 @@ func (o GetMiscWeather200ResponseMinutelyPrecip) ToMap() (map[string]interface{}
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
+	}
+	if !IsNil(o.GranularityMinutes) {
+		toSerialize["granularity_minutes"] = o.GranularityMinutes
 	}
 	if !IsNil(o.Summary) {
 		toSerialize["summary"] = o.Summary

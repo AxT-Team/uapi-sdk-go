@@ -19,8 +19,8 @@ var _ MappedNullable = &GetSocialBilibiliLiveroom200ResponseNewPendants{}
 
 // GetSocialBilibiliLiveroom200ResponseNewPendants 主播佩戴信息。
 type GetSocialBilibiliLiveroom200ResponseNewPendants struct {
-	Badge NullableGetSocialBilibiliLiveroom200ResponseNewPendantsBadge `json:"badge,omitempty"`
-	Frame NullableGetSocialBilibiliLiveroom200ResponseNewPendantsFrame `json:"frame,omitempty"`
+	Badge *GetSocialBilibiliLiveroom200ResponseNewPendantsBadge `json:"badge,omitempty"`
+	Frame *GetSocialBilibiliLiveroom200ResponseNewPendantsFrame `json:"frame,omitempty"`
 }
 
 // NewGetSocialBilibiliLiveroom200ResponseNewPendants instantiates a new GetSocialBilibiliLiveroom200ResponseNewPendants object
@@ -40,88 +40,68 @@ func NewGetSocialBilibiliLiveroom200ResponseNewPendantsWithDefaults() *GetSocial
 	return &this
 }
 
-// GetBadge returns the Badge field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetBadge returns the Badge field value if set, zero value otherwise.
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) GetBadge() GetSocialBilibiliLiveroom200ResponseNewPendantsBadge {
-	if o == nil || IsNil(o.Badge.Get()) {
+	if o == nil || IsNil(o.Badge) {
 		var ret GetSocialBilibiliLiveroom200ResponseNewPendantsBadge
 		return ret
 	}
-	return *o.Badge.Get()
+	return *o.Badge
 }
 
 // GetBadgeOk returns a tuple with the Badge field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) GetBadgeOk() (*GetSocialBilibiliLiveroom200ResponseNewPendantsBadge, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Badge) {
 		return nil, false
 	}
-	return o.Badge.Get(), o.Badge.IsSet()
+	return o.Badge, true
 }
 
 // HasBadge returns a boolean if a field has been set.
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) HasBadge() bool {
-	if o != nil && o.Badge.IsSet() {
+	if o != nil && !IsNil(o.Badge) {
 		return true
 	}
 
 	return false
 }
 
-// SetBadge gets a reference to the given NullableGetSocialBilibiliLiveroom200ResponseNewPendantsBadge and assigns it to the Badge field.
+// SetBadge gets a reference to the given GetSocialBilibiliLiveroom200ResponseNewPendantsBadge and assigns it to the Badge field.
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) SetBadge(v GetSocialBilibiliLiveroom200ResponseNewPendantsBadge) {
-	o.Badge.Set(&v)
-}
-// SetBadgeNil sets the value for Badge to be an explicit nil
-func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) SetBadgeNil() {
-	o.Badge.Set(nil)
+	o.Badge = &v
 }
 
-// UnsetBadge ensures that no value is present for Badge, not even an explicit nil
-func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) UnsetBadge() {
-	o.Badge.Unset()
-}
-
-// GetFrame returns the Frame field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetFrame returns the Frame field value if set, zero value otherwise.
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) GetFrame() GetSocialBilibiliLiveroom200ResponseNewPendantsFrame {
-	if o == nil || IsNil(o.Frame.Get()) {
+	if o == nil || IsNil(o.Frame) {
 		var ret GetSocialBilibiliLiveroom200ResponseNewPendantsFrame
 		return ret
 	}
-	return *o.Frame.Get()
+	return *o.Frame
 }
 
 // GetFrameOk returns a tuple with the Frame field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) GetFrameOk() (*GetSocialBilibiliLiveroom200ResponseNewPendantsFrame, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Frame) {
 		return nil, false
 	}
-	return o.Frame.Get(), o.Frame.IsSet()
+	return o.Frame, true
 }
 
 // HasFrame returns a boolean if a field has been set.
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) HasFrame() bool {
-	if o != nil && o.Frame.IsSet() {
+	if o != nil && !IsNil(o.Frame) {
 		return true
 	}
 
 	return false
 }
 
-// SetFrame gets a reference to the given NullableGetSocialBilibiliLiveroom200ResponseNewPendantsFrame and assigns it to the Frame field.
+// SetFrame gets a reference to the given GetSocialBilibiliLiveroom200ResponseNewPendantsFrame and assigns it to the Frame field.
 func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) SetFrame(v GetSocialBilibiliLiveroom200ResponseNewPendantsFrame) {
-	o.Frame.Set(&v)
-}
-// SetFrameNil sets the value for Frame to be an explicit nil
-func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) SetFrameNil() {
-	o.Frame.Set(nil)
-}
-
-// UnsetFrame ensures that no value is present for Frame, not even an explicit nil
-func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) UnsetFrame() {
-	o.Frame.Unset()
+	o.Frame = &v
 }
 
 func (o GetSocialBilibiliLiveroom200ResponseNewPendants) MarshalJSON() ([]byte, error) {
@@ -134,11 +114,11 @@ func (o GetSocialBilibiliLiveroom200ResponseNewPendants) MarshalJSON() ([]byte, 
 
 func (o GetSocialBilibiliLiveroom200ResponseNewPendants) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Badge.IsSet() {
-		toSerialize["badge"] = o.Badge.Get()
+	if !IsNil(o.Badge) {
+		toSerialize["badge"] = o.Badge
 	}
-	if o.Frame.IsSet() {
-		toSerialize["frame"] = o.Frame.Get()
+	if !IsNil(o.Frame) {
+		toSerialize["frame"] = o.Frame
 	}
 	return toSerialize, nil
 }

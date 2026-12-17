@@ -234,7 +234,7 @@ No authorization required
 
 ## GetMiscHolidayCalendar
 
-> GetMiscHolidayCalendar200Response GetMiscHolidayCalendar(ctx).Date(date).Month(month).Year(year).Timezone(timezone).HolidayType(holidayType).IncludeNearby(includeNearby).NearbyLimit(nearbyLimit).ExcludePast(excludePast).Execute()
+> GetMiscHolidayCalendar200Response GetMiscHolidayCalendar(ctx).Date(date).Month(month).Year(year).Timezone(timezone).HolidayType(holidayType).Region(region).IncludeNearby(includeNearby).NearbyLimit(nearbyLimit).ExcludePast(excludePast).Execute()
 
 查询节假日与万年历
 
@@ -258,13 +258,14 @@ func main() {
 	year := "year_example" // string | 按年查询时填写这个参数，例如查某一年。格式：`YYYY`。和 `date`、`month` 三选一。 (optional)
 	timezone := "Asia/Shanghai" // string | 时区名称，默认 Asia/Shanghai。 (optional) (default to "Asia/Shanghai")
 	holidayType := "legal" // string | 节日筛选类型，默认 all。 (optional) (default to "all")
+	region := "region_example" // string | 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region=HK。 (optional) (default to "CN")
 	includeNearby := true // bool | 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 (optional) (default to false)
 	nearbyLimit := int32(7) // int32 | 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby=true 生效。 (optional) (default to 7)
 	excludePast := true // bool | 传 true 时，会过滤今天之前已经过去的节日。默认 false。 (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MiscAPI.GetMiscHolidayCalendar(context.Background()).Date(date).Month(month).Year(year).Timezone(timezone).HolidayType(holidayType).IncludeNearby(includeNearby).NearbyLimit(nearbyLimit).ExcludePast(excludePast).Execute()
+	resp, r, err := apiClient.MiscAPI.GetMiscHolidayCalendar(context.Background()).Date(date).Month(month).Year(year).Timezone(timezone).HolidayType(holidayType).Region(region).IncludeNearby(includeNearby).NearbyLimit(nearbyLimit).ExcludePast(excludePast).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MiscAPI.GetMiscHolidayCalendar``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -290,6 +291,7 @@ Name | Type | Description  | Notes
  **year** | **string** | 按年查询时填写这个参数，例如查某一年。格式：&#x60;YYYY&#x60;。和 &#x60;date&#x60;、&#x60;month&#x60; 三选一。 | 
  **timezone** | **string** | 时区名称，默认 Asia/Shanghai。 | [default to &quot;Asia/Shanghai&quot;]
  **holidayType** | **string** | 节日筛选类型，默认 all。 | [default to &quot;all&quot;]
+ **region** | **string** | 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。 | [default to &quot;CN&quot;]
  **includeNearby** | **bool** | 是否返回前后最近节日，仅 date 模式生效，默认 false。month/year 模式会忽略此参数。 | [default to false]
  **nearbyLimit** | **int32** | 返回最近节日数量限制，默认 7，最大 30。仅 date 模式 + include_nearby&#x3D;true 生效。 | [default to 7]
  **excludePast** | **bool** | 传 true 时，会过滤今天之前已经过去的节日。默认 false。 | [default to false]
@@ -928,7 +930,7 @@ No authorization required
 
 ## GetMiscTrackingQuery
 
-> GetMiscTrackingQuery200Response GetMiscTrackingQuery(ctx).TrackingNumber(trackingNumber).CarrierCode(carrierCode).Phone(phone).Execute()
+> GetMiscTrackingQuery200Response GetMiscTrackingQuery(ctx).TrackingNumber(trackingNumber).CarrierCode(carrierCode).Phone(phone).Refresh(refresh).Execute()
 
 查询快递物流信息
 
@@ -950,10 +952,11 @@ func main() {
 	trackingNumber := "YT1234567890123" // string | 快递单号，通常是一串10-20位的数字或字母数字组合。
 	carrierCode := "carrierCode_example" // string | 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 (optional)
 	phone := "phone_example" // string | 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 (optional)
+	refresh := false // bool | 是否重新获取最新物流信息。 (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MiscAPI.GetMiscTrackingQuery(context.Background()).TrackingNumber(trackingNumber).CarrierCode(carrierCode).Phone(phone).Execute()
+	resp, r, err := apiClient.MiscAPI.GetMiscTrackingQuery(context.Background()).TrackingNumber(trackingNumber).CarrierCode(carrierCode).Phone(phone).Refresh(refresh).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MiscAPI.GetMiscTrackingQuery``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -977,6 +980,7 @@ Name | Type | Description  | Notes
  **trackingNumber** | **string** | 快递单号，通常是一串10-20位的数字或字母数字组合。 | 
  **carrierCode** | **string** | 快递公司编码（可选）。不填写时系统会自动识别，填写后可加快查询速度。 | 
  **phone** | **string** | 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。 | 
+ **refresh** | **bool** | 是否重新获取最新物流信息。 | [default to false]
 
 ### Return type
 
@@ -1022,7 +1026,7 @@ func main() {
 	extended := true // bool | 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 (optional)
 	forecast := true // bool | 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 (optional)
 	hourly := true // bool | 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 (optional)
-	minutely := true // bool | 返回分钟级降水预报（仅国内城市），精确到2分钟。 (optional)
+	minutely := true // bool | 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 (optional)
 	indices := true // bool | 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 (optional)
 	lang := "lang_example" // string | 返回语言。`zh` 返回中文（默认），`en` 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（`indices`）目前仅支持中文。 (optional) (default to "zh")
 
@@ -1054,7 +1058,7 @@ Name | Type | Description  | Notes
  **extended** | **bool** | 返回扩展气象字段（体感温度、能见度、气压、紫外线、降水量、云量、空气质量指数及污染物分项数据）。 | 
  **forecast** | **bool** | 返回多天预报数据（最多7天），含每天的最高温度、最低温度、白天夜间天气、风向风力、日出日落等。 | 
  **hourly** | **bool** | 返回逐小时预报（24小时），含温度、天气、风向风速、湿度、降水概率等。 | 
- **minutely** | **bool** | 返回分钟级降水预报（仅国内城市），精确到2分钟。 | 
+ **minutely** | **bool** | 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。 | 
  **indices** | **bool** | 返回18项生活指数（穿衣、紫外线、洗车、晾晒、空调、感冒、运动、舒适度、出行、钓鱼、过敏、防晒、心情、啤酒、雨伞、交通、空气净化器、花粉）。 | 
  **lang** | **string** | 返回语言。&#x60;zh&#x60; 返回中文（默认），&#x60;en&#x60; 返回英文。城市名翻译覆盖 7000+ 城市。生活指数（&#x60;indices&#x60;）目前仅支持中文。 | [default to &quot;zh&quot;]
 

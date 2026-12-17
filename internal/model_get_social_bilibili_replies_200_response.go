@@ -20,24 +20,24 @@ var _ MappedNullable = &GetSocialBilibiliReplies200Response{}
 // GetSocialBilibiliReplies200Response struct for GetSocialBilibiliReplies200Response
 type GetSocialBilibiliReplies200Response struct {
 	// 评论区配置。不同视频或不同权限下可能为 null。
-	Config map[string]interface{} `json:"config,omitempty"`
+	Config interface{} `json:"config,omitempty"`
 	// 评论区控制信息。没有数据时为 null。
-	Control map[string]interface{} `json:"control,omitempty"`
+	Control interface{} `json:"control,omitempty"`
 	// 游标翻页信息。部分场景下为 null。
-	Cursor map[string]interface{} `json:"cursor,omitempty"`
+	Cursor interface{} `json:"cursor,omitempty"`
 	// 评论折叠相关信息。没有数据时为 null。
-	Folder map[string]interface{} `json:"folder,omitempty"`
+	Folder interface{} `json:"folder,omitempty"`
 	// 热门评论列表。结构与 `replies` 中的对象一致。如果当前页是第一页，且有热门评论，则此数组非空。
 	Hots []map[string]interface{} `json:"hots,omitempty"`
 	// 评论区公告信息。没有公告时为 null。
-	Notice map[string]interface{} `json:"notice,omitempty"`
+	Notice interface{} `json:"notice,omitempty"`
 	Page *GetSocialBilibiliReplies200ResponsePage `json:"page,omitempty"`
 	// 当前页的评论列表。
 	Replies []GetSocialBilibiliReplies200ResponseRepliesInner `json:"replies,omitempty"`
 	// 置顶评论信息。没有置顶评论时为 null。
-	Top map[string]interface{} `json:"top,omitempty"`
+	Top interface{} `json:"top,omitempty"`
 	// UP 主相关信息。无数据时为 null。
-	Upper map[string]interface{} `json:"upper,omitempty"`
+	Upper interface{} `json:"upper,omitempty"`
 	// 评论区投票相关状态值。没有投票时通常为 0。
 	Vote *float32 `json:"vote,omitempty"`
 }
@@ -60,9 +60,9 @@ func NewGetSocialBilibiliReplies200ResponseWithDefaults() *GetSocialBilibiliRepl
 }
 
 // GetConfig returns the Config field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialBilibiliReplies200Response) GetConfig() map[string]interface{} {
+func (o *GetSocialBilibiliReplies200Response) GetConfig() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Config
@@ -71,11 +71,11 @@ func (o *GetSocialBilibiliReplies200Response) GetConfig() map[string]interface{}
 // GetConfigOk returns a tuple with the Config field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialBilibiliReplies200Response) GetConfigOk() (map[string]interface{}, bool) {
+func (o *GetSocialBilibiliReplies200Response) GetConfigOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Config) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Config, true
+	return &o.Config, true
 }
 
 // HasConfig returns a boolean if a field has been set.
@@ -87,15 +87,15 @@ func (o *GetSocialBilibiliReplies200Response) HasConfig() bool {
 	return false
 }
 
-// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
-func (o *GetSocialBilibiliReplies200Response) SetConfig(v map[string]interface{}) {
+// SetConfig gets a reference to the given interface{} and assigns it to the Config field.
+func (o *GetSocialBilibiliReplies200Response) SetConfig(v interface{}) {
 	o.Config = v
 }
 
 // GetControl returns the Control field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialBilibiliReplies200Response) GetControl() map[string]interface{} {
+func (o *GetSocialBilibiliReplies200Response) GetControl() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Control
@@ -104,11 +104,11 @@ func (o *GetSocialBilibiliReplies200Response) GetControl() map[string]interface{
 // GetControlOk returns a tuple with the Control field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialBilibiliReplies200Response) GetControlOk() (map[string]interface{}, bool) {
+func (o *GetSocialBilibiliReplies200Response) GetControlOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Control) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Control, true
+	return &o.Control, true
 }
 
 // HasControl returns a boolean if a field has been set.
@@ -120,15 +120,15 @@ func (o *GetSocialBilibiliReplies200Response) HasControl() bool {
 	return false
 }
 
-// SetControl gets a reference to the given map[string]interface{} and assigns it to the Control field.
-func (o *GetSocialBilibiliReplies200Response) SetControl(v map[string]interface{}) {
+// SetControl gets a reference to the given interface{} and assigns it to the Control field.
+func (o *GetSocialBilibiliReplies200Response) SetControl(v interface{}) {
 	o.Control = v
 }
 
 // GetCursor returns the Cursor field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialBilibiliReplies200Response) GetCursor() map[string]interface{} {
+func (o *GetSocialBilibiliReplies200Response) GetCursor() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Cursor
@@ -137,11 +137,11 @@ func (o *GetSocialBilibiliReplies200Response) GetCursor() map[string]interface{}
 // GetCursorOk returns a tuple with the Cursor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialBilibiliReplies200Response) GetCursorOk() (map[string]interface{}, bool) {
+func (o *GetSocialBilibiliReplies200Response) GetCursorOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Cursor) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Cursor, true
+	return &o.Cursor, true
 }
 
 // HasCursor returns a boolean if a field has been set.
@@ -153,15 +153,15 @@ func (o *GetSocialBilibiliReplies200Response) HasCursor() bool {
 	return false
 }
 
-// SetCursor gets a reference to the given map[string]interface{} and assigns it to the Cursor field.
-func (o *GetSocialBilibiliReplies200Response) SetCursor(v map[string]interface{}) {
+// SetCursor gets a reference to the given interface{} and assigns it to the Cursor field.
+func (o *GetSocialBilibiliReplies200Response) SetCursor(v interface{}) {
 	o.Cursor = v
 }
 
 // GetFolder returns the Folder field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialBilibiliReplies200Response) GetFolder() map[string]interface{} {
+func (o *GetSocialBilibiliReplies200Response) GetFolder() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Folder
@@ -170,11 +170,11 @@ func (o *GetSocialBilibiliReplies200Response) GetFolder() map[string]interface{}
 // GetFolderOk returns a tuple with the Folder field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialBilibiliReplies200Response) GetFolderOk() (map[string]interface{}, bool) {
+func (o *GetSocialBilibiliReplies200Response) GetFolderOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Folder) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Folder, true
+	return &o.Folder, true
 }
 
 // HasFolder returns a boolean if a field has been set.
@@ -186,14 +186,14 @@ func (o *GetSocialBilibiliReplies200Response) HasFolder() bool {
 	return false
 }
 
-// SetFolder gets a reference to the given map[string]interface{} and assigns it to the Folder field.
-func (o *GetSocialBilibiliReplies200Response) SetFolder(v map[string]interface{}) {
+// SetFolder gets a reference to the given interface{} and assigns it to the Folder field.
+func (o *GetSocialBilibiliReplies200Response) SetFolder(v interface{}) {
 	o.Folder = v
 }
 
-// GetHots returns the Hots field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetHots returns the Hots field value if set, zero value otherwise.
 func (o *GetSocialBilibiliReplies200Response) GetHots() []map[string]interface{} {
-	if o == nil {
+	if o == nil || IsNil(o.Hots) {
 		var ret []map[string]interface{}
 		return ret
 	}
@@ -202,7 +202,6 @@ func (o *GetSocialBilibiliReplies200Response) GetHots() []map[string]interface{}
 
 // GetHotsOk returns a tuple with the Hots field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetSocialBilibiliReplies200Response) GetHotsOk() ([]map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Hots) {
 		return nil, false
@@ -225,9 +224,9 @@ func (o *GetSocialBilibiliReplies200Response) SetHots(v []map[string]interface{}
 }
 
 // GetNotice returns the Notice field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialBilibiliReplies200Response) GetNotice() map[string]interface{} {
+func (o *GetSocialBilibiliReplies200Response) GetNotice() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Notice
@@ -236,11 +235,11 @@ func (o *GetSocialBilibiliReplies200Response) GetNotice() map[string]interface{}
 // GetNoticeOk returns a tuple with the Notice field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialBilibiliReplies200Response) GetNoticeOk() (map[string]interface{}, bool) {
+func (o *GetSocialBilibiliReplies200Response) GetNoticeOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Notice) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Notice, true
+	return &o.Notice, true
 }
 
 // HasNotice returns a boolean if a field has been set.
@@ -252,8 +251,8 @@ func (o *GetSocialBilibiliReplies200Response) HasNotice() bool {
 	return false
 }
 
-// SetNotice gets a reference to the given map[string]interface{} and assigns it to the Notice field.
-func (o *GetSocialBilibiliReplies200Response) SetNotice(v map[string]interface{}) {
+// SetNotice gets a reference to the given interface{} and assigns it to the Notice field.
+func (o *GetSocialBilibiliReplies200Response) SetNotice(v interface{}) {
 	o.Notice = v
 }
 
@@ -322,9 +321,9 @@ func (o *GetSocialBilibiliReplies200Response) SetReplies(v []GetSocialBilibiliRe
 }
 
 // GetTop returns the Top field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialBilibiliReplies200Response) GetTop() map[string]interface{} {
+func (o *GetSocialBilibiliReplies200Response) GetTop() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Top
@@ -333,11 +332,11 @@ func (o *GetSocialBilibiliReplies200Response) GetTop() map[string]interface{} {
 // GetTopOk returns a tuple with the Top field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialBilibiliReplies200Response) GetTopOk() (map[string]interface{}, bool) {
+func (o *GetSocialBilibiliReplies200Response) GetTopOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Top) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Top, true
+	return &o.Top, true
 }
 
 // HasTop returns a boolean if a field has been set.
@@ -349,15 +348,15 @@ func (o *GetSocialBilibiliReplies200Response) HasTop() bool {
 	return false
 }
 
-// SetTop gets a reference to the given map[string]interface{} and assigns it to the Top field.
-func (o *GetSocialBilibiliReplies200Response) SetTop(v map[string]interface{}) {
+// SetTop gets a reference to the given interface{} and assigns it to the Top field.
+func (o *GetSocialBilibiliReplies200Response) SetTop(v interface{}) {
 	o.Top = v
 }
 
 // GetUpper returns the Upper field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetSocialBilibiliReplies200Response) GetUpper() map[string]interface{} {
+func (o *GetSocialBilibiliReplies200Response) GetUpper() interface{} {
 	if o == nil {
-		var ret map[string]interface{}
+		var ret interface{}
 		return ret
 	}
 	return o.Upper
@@ -366,11 +365,11 @@ func (o *GetSocialBilibiliReplies200Response) GetUpper() map[string]interface{} 
 // GetUpperOk returns a tuple with the Upper field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetSocialBilibiliReplies200Response) GetUpperOk() (map[string]interface{}, bool) {
+func (o *GetSocialBilibiliReplies200Response) GetUpperOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Upper) {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.Upper, true
+	return &o.Upper, true
 }
 
 // HasUpper returns a boolean if a field has been set.
@@ -382,8 +381,8 @@ func (o *GetSocialBilibiliReplies200Response) HasUpper() bool {
 	return false
 }
 
-// SetUpper gets a reference to the given map[string]interface{} and assigns it to the Upper field.
-func (o *GetSocialBilibiliReplies200Response) SetUpper(v map[string]interface{}) {
+// SetUpper gets a reference to the given interface{} and assigns it to the Upper field.
+func (o *GetSocialBilibiliReplies200Response) SetUpper(v interface{}) {
 	o.Upper = v
 }
 
@@ -441,7 +440,7 @@ func (o GetSocialBilibiliReplies200Response) ToMap() (map[string]interface{}, er
 	if o.Folder != nil {
 		toSerialize["folder"] = o.Folder
 	}
-	if o.Hots != nil {
+	if !IsNil(o.Hots) {
 		toSerialize["hots"] = o.Hots
 	}
 	if o.Notice != nil {

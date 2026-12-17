@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Badge** | Pointer to [**NullableGetSocialBilibiliLiveroom200ResponseNewPendantsBadge**](GetSocialBilibiliLiveroom200ResponseNewPendantsBadge.md) |  | [optional] 
-**Frame** | Pointer to [**NullableGetSocialBilibiliLiveroom200ResponseNewPendantsFrame**](GetSocialBilibiliLiveroom200ResponseNewPendantsFrame.md) |  | [optional] 
+**Badge** | Pointer to [**GetSocialBilibiliLiveroom200ResponseNewPendantsBadge**](GetSocialBilibiliLiveroom200ResponseNewPendantsBadge.md) |  | [optional] 
+**Frame** | Pointer to [**GetSocialBilibiliLiveroom200ResponseNewPendantsFrame**](GetSocialBilibiliLiveroom200ResponseNewPendantsFrame.md) |  | [optional] 
 
 ## Methods
 
@@ -51,16 +51,6 @@ SetBadge sets Badge field to given value.
 
 HasBadge returns a boolean if a field has been set.
 
-### SetBadgeNil
-
-`func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) SetBadgeNil(b bool)`
-
- SetBadgeNil sets the value for Badge to be an explicit nil
-
-### UnsetBadge
-`func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) UnsetBadge()`
-
-UnsetBadge ensures that no value is present for Badge, not even an explicit nil
 ### GetFrame
 
 `func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) GetFrame() GetSocialBilibiliLiveroom200ResponseNewPendantsFrame`
@@ -86,16 +76,6 @@ SetFrame sets Frame field to given value.
 
 HasFrame returns a boolean if a field has been set.
 
-### SetFrameNil
-
-`func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) SetFrameNil(b bool)`
-
- SetFrameNil sets the value for Frame to be an explicit nil
-
-### UnsetFrame
-`func (o *GetSocialBilibiliLiveroom200ResponseNewPendants) UnsetFrame()`
-
-UnsetFrame ensures that no value is present for Frame, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

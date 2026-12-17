@@ -5,6 +5,7 @@ All URIs are relative to *https://uapis.cn*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**GetGameEpicFree**](GameAPI.md#GetGameEpicFree) | **Get** /game/epic-free | Epic 免费游戏
+[**GetGameMinecraftBedrockstatus**](GameAPI.md#GetGameMinecraftBedrockstatus) | **Get** /game/minecraft/bedrockstatus | 查询 MC 基岩版服务器
 [**GetGameMinecraftHistoryid**](GameAPI.md#GetGameMinecraftHistoryid) | **Get** /game/minecraft/historyid | 查询 MC 曾用名
 [**GetGameMinecraftMods**](GameAPI.md#GetGameMinecraftMods) | **Get** /game/minecraft/mods | 搜索 MC Mod/插件
 [**GetGameMinecraftServerstatus**](GameAPI.md#GetGameMinecraftServerstatus) | **Get** /game/minecraft/serverstatus | 查询 MC 服务器
@@ -61,6 +62,72 @@ Other parameters are passed through a pointer to a apiGetGameEpicFreeRequest str
 ### Return type
 
 [**GetGameEpicFree200Response**](GetGameEpicFree200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGameMinecraftBedrockstatus
+
+> GetGameMinecraftBedrockstatus200Response GetGameMinecraftBedrockstatus(ctx).Server(server).Execute()
+
+查询 MC 基岩版服务器
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	server := "mco.lbsg.net" // string | 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GameAPI.GetGameMinecraftBedrockstatus(context.Background()).Server(server).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GameAPI.GetGameMinecraftBedrockstatus``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGameMinecraftBedrockstatus`: GetGameMinecraftBedrockstatus200Response
+	fmt.Fprintf(os.Stdout, "Response from `GameAPI.GetGameMinecraftBedrockstatus`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGameMinecraftBedrockstatusRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **server** | **string** | 基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。 | 
+
+### Return type
+
+[**GetGameMinecraftBedrockstatus200Response**](GetGameMinecraftBedrockstatus200Response.md)
 
 ### Authorization
 

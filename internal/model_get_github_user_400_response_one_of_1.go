@@ -17,7 +17,7 @@ import (
 // checks if the GetGithubUser400ResponseOneOf1 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GetGithubUser400ResponseOneOf1{}
 
-// GetGithubUser400ResponseOneOf1 struct for GetGithubUser400ResponseOneOf1
+// GetGithubUser400ResponseOneOf1 非法的作用域
 type GetGithubUser400ResponseOneOf1 struct {
 	// 错误码。
 	Code *string `json:"code,omitempty"`

@@ -41,7 +41,9 @@ type GetSocialQqGroupinfo200Response struct {
 	GroupMemo *string `json:"group_memo,omitempty"`
 	// 群名称
 	GroupName *string `json:"group_name,omitempty"`
-	// 加群链接（QR码URL）
+	// 加群二维码图片 URL（内容同 `join_url`）
+	JoinQrcode *string `json:"join_qrcode,omitempty"`
+	// 加群链接
 	JoinUrl *string `json:"join_url,omitempty"`
 	// 最后更新时间（ISO 8601格式）
 	LastUpdated *string `json:"last_updated,omitempty"`
@@ -426,6 +428,38 @@ func (o *GetSocialQqGroupinfo200Response) SetGroupName(v string) {
 	o.GroupName = &v
 }
 
+// GetJoinQrcode returns the JoinQrcode field value if set, zero value otherwise.
+func (o *GetSocialQqGroupinfo200Response) GetJoinQrcode() string {
+	if o == nil || IsNil(o.JoinQrcode) {
+		var ret string
+		return ret
+	}
+	return *o.JoinQrcode
+}
+
+// GetJoinQrcodeOk returns a tuple with the JoinQrcode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetSocialQqGroupinfo200Response) GetJoinQrcodeOk() (*string, bool) {
+	if o == nil || IsNil(o.JoinQrcode) {
+		return nil, false
+	}
+	return o.JoinQrcode, true
+}
+
+// HasJoinQrcode returns a boolean if a field has been set.
+func (o *GetSocialQqGroupinfo200Response) HasJoinQrcode() bool {
+	if o != nil && !IsNil(o.JoinQrcode) {
+		return true
+	}
+
+	return false
+}
+
+// SetJoinQrcode gets a reference to the given string and assigns it to the JoinQrcode field.
+func (o *GetSocialQqGroupinfo200Response) SetJoinQrcode(v string) {
+	o.JoinQrcode = &v
+}
+
 // GetJoinUrl returns the JoinUrl field value if set, zero value otherwise.
 func (o *GetSocialQqGroupinfo200Response) GetJoinUrl() string {
 	if o == nil || IsNil(o.JoinUrl) {
@@ -692,6 +726,9 @@ func (o GetSocialQqGroupinfo200Response) ToMap() (map[string]interface{}, error)
 	}
 	if !IsNil(o.GroupName) {
 		toSerialize["group_name"] = o.GroupName
+	}
+	if !IsNil(o.JoinQrcode) {
+		toSerialize["join_qrcode"] = o.JoinQrcode
 	}
 	if !IsNil(o.JoinUrl) {
 		toSerialize["join_url"] = o.JoinUrl

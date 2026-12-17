@@ -75,7 +75,7 @@ type GetSocialBilibiliVideoinfo200Response struct {
 	Title *string `json:"title,omitempty"`
 	// 视频所属的子分区名称。
 	Tname *string `json:"tname,omitempty"`
-	UgcSeason NullableGetSocialBilibiliVideoinfo200ResponseUgcSeason `json:"ugc_season,omitempty"`
+	UgcSeason *GetSocialBilibiliVideoinfo200ResponseUgcSeason `json:"ugc_season,omitempty"`
 	// 稿件分P总数。如果是单P视频，则为1。
 	Videos *float32 `json:"videos,omitempty"`
 }
@@ -1089,46 +1089,36 @@ func (o *GetSocialBilibiliVideoinfo200Response) SetTname(v string) {
 	o.Tname = &v
 }
 
-// GetUgcSeason returns the UgcSeason field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetUgcSeason returns the UgcSeason field value if set, zero value otherwise.
 func (o *GetSocialBilibiliVideoinfo200Response) GetUgcSeason() GetSocialBilibiliVideoinfo200ResponseUgcSeason {
-	if o == nil || IsNil(o.UgcSeason.Get()) {
+	if o == nil || IsNil(o.UgcSeason) {
 		var ret GetSocialBilibiliVideoinfo200ResponseUgcSeason
 		return ret
 	}
-	return *o.UgcSeason.Get()
+	return *o.UgcSeason
 }
 
 // GetUgcSeasonOk returns a tuple with the UgcSeason field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetSocialBilibiliVideoinfo200Response) GetUgcSeasonOk() (*GetSocialBilibiliVideoinfo200ResponseUgcSeason, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.UgcSeason) {
 		return nil, false
 	}
-	return o.UgcSeason.Get(), o.UgcSeason.IsSet()
+	return o.UgcSeason, true
 }
 
 // HasUgcSeason returns a boolean if a field has been set.
 func (o *GetSocialBilibiliVideoinfo200Response) HasUgcSeason() bool {
-	if o != nil && o.UgcSeason.IsSet() {
+	if o != nil && !IsNil(o.UgcSeason) {
 		return true
 	}
 
 	return false
 }
 
-// SetUgcSeason gets a reference to the given NullableGetSocialBilibiliVideoinfo200ResponseUgcSeason and assigns it to the UgcSeason field.
+// SetUgcSeason gets a reference to the given GetSocialBilibiliVideoinfo200ResponseUgcSeason and assigns it to the UgcSeason field.
 func (o *GetSocialBilibiliVideoinfo200Response) SetUgcSeason(v GetSocialBilibiliVideoinfo200ResponseUgcSeason) {
-	o.UgcSeason.Set(&v)
-}
-// SetUgcSeasonNil sets the value for UgcSeason to be an explicit nil
-func (o *GetSocialBilibiliVideoinfo200Response) SetUgcSeasonNil() {
-	o.UgcSeason.Set(nil)
-}
-
-// UnsetUgcSeason ensures that no value is present for UgcSeason, not even an explicit nil
-func (o *GetSocialBilibiliVideoinfo200Response) UnsetUgcSeason() {
-	o.UgcSeason.Unset()
+	o.UgcSeason = &v
 }
 
 // GetVideos returns the Videos field value if set, zero value otherwise.
@@ -1266,8 +1256,8 @@ func (o GetSocialBilibiliVideoinfo200Response) ToMap() (map[string]interface{}, 
 	if !IsNil(o.Tname) {
 		toSerialize["tname"] = o.Tname
 	}
-	if o.UgcSeason.IsSet() {
-		toSerialize["ugc_season"] = o.UgcSeason.Get()
+	if !IsNil(o.UgcSeason) {
+		toSerialize["ugc_season"] = o.UgcSeason
 	}
 	if !IsNil(o.Videos) {
 		toSerialize["videos"] = o.Videos

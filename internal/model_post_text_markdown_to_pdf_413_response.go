@@ -18,15 +18,8 @@ import (
 
 // PostTextMarkdownToPdf413Response - struct for PostTextMarkdownToPdf413Response
 type PostTextMarkdownToPdf413Response struct {
-	Markdown *Markdown
 	PostTextMarkdownToPdf413ResponseOneOf *PostTextMarkdownToPdf413ResponseOneOf
-}
-
-// MarkdownAsPostTextMarkdownToPdf413Response is a convenience function that returns Markdown wrapped in PostTextMarkdownToPdf413Response
-func MarkdownAsPostTextMarkdownToPdf413Response(v *Markdown) PostTextMarkdownToPdf413Response {
-	return PostTextMarkdownToPdf413Response{
-		Markdown: v,
-	}
+	PostTextMarkdownToPdf413ResponseOneOf1 *PostTextMarkdownToPdf413ResponseOneOf1
 }
 
 // PostTextMarkdownToPdf413ResponseOneOfAsPostTextMarkdownToPdf413Response is a convenience function that returns PostTextMarkdownToPdf413ResponseOneOf wrapped in PostTextMarkdownToPdf413Response
@@ -36,28 +29,18 @@ func PostTextMarkdownToPdf413ResponseOneOfAsPostTextMarkdownToPdf413Response(v *
 	}
 }
 
+// PostTextMarkdownToPdf413ResponseOneOf1AsPostTextMarkdownToPdf413Response is a convenience function that returns PostTextMarkdownToPdf413ResponseOneOf1 wrapped in PostTextMarkdownToPdf413Response
+func PostTextMarkdownToPdf413ResponseOneOf1AsPostTextMarkdownToPdf413Response(v *PostTextMarkdownToPdf413ResponseOneOf1) PostTextMarkdownToPdf413Response {
+	return PostTextMarkdownToPdf413Response{
+		PostTextMarkdownToPdf413ResponseOneOf1: v,
+	}
+}
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *PostTextMarkdownToPdf413Response) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into Markdown
-	err = newStrictDecoder(data).Decode(&dst.Markdown)
-	if err == nil {
-		jsonMarkdown, _ := json.Marshal(dst.Markdown)
-		if string(jsonMarkdown) == "{}" { // empty struct
-			dst.Markdown = nil
-		} else {
-			if err = validator.Validate(dst.Markdown); err != nil {
-				dst.Markdown = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.Markdown = nil
-	}
-
 	// try to unmarshal data into PostTextMarkdownToPdf413ResponseOneOf
 	err = newStrictDecoder(data).Decode(&dst.PostTextMarkdownToPdf413ResponseOneOf)
 	if err == nil {
@@ -75,10 +58,27 @@ func (dst *PostTextMarkdownToPdf413Response) UnmarshalJSON(data []byte) error {
 		dst.PostTextMarkdownToPdf413ResponseOneOf = nil
 	}
 
+	// try to unmarshal data into PostTextMarkdownToPdf413ResponseOneOf1
+	err = newStrictDecoder(data).Decode(&dst.PostTextMarkdownToPdf413ResponseOneOf1)
+	if err == nil {
+		jsonPostTextMarkdownToPdf413ResponseOneOf1, _ := json.Marshal(dst.PostTextMarkdownToPdf413ResponseOneOf1)
+		if string(jsonPostTextMarkdownToPdf413ResponseOneOf1) == "{}" { // empty struct
+			dst.PostTextMarkdownToPdf413ResponseOneOf1 = nil
+		} else {
+			if err = validator.Validate(dst.PostTextMarkdownToPdf413ResponseOneOf1); err != nil {
+				dst.PostTextMarkdownToPdf413ResponseOneOf1 = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.PostTextMarkdownToPdf413ResponseOneOf1 = nil
+	}
+
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.Markdown = nil
 		dst.PostTextMarkdownToPdf413ResponseOneOf = nil
+		dst.PostTextMarkdownToPdf413ResponseOneOf1 = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(PostTextMarkdownToPdf413Response)")
 	} else if match == 1 {
@@ -90,12 +90,12 @@ func (dst *PostTextMarkdownToPdf413Response) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src PostTextMarkdownToPdf413Response) MarshalJSON() ([]byte, error) {
-	if src.Markdown != nil {
-		return json.Marshal(&src.Markdown)
-	}
-
 	if src.PostTextMarkdownToPdf413ResponseOneOf != nil {
 		return json.Marshal(&src.PostTextMarkdownToPdf413ResponseOneOf)
+	}
+
+	if src.PostTextMarkdownToPdf413ResponseOneOf1 != nil {
+		return json.Marshal(&src.PostTextMarkdownToPdf413ResponseOneOf1)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -106,12 +106,12 @@ func (obj *PostTextMarkdownToPdf413Response) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
-	if obj.Markdown != nil {
-		return obj.Markdown
-	}
-
 	if obj.PostTextMarkdownToPdf413ResponseOneOf != nil {
 		return obj.PostTextMarkdownToPdf413ResponseOneOf
+	}
+
+	if obj.PostTextMarkdownToPdf413ResponseOneOf1 != nil {
+		return obj.PostTextMarkdownToPdf413ResponseOneOf1
 	}
 
 	// all schemas are nil
@@ -120,12 +120,12 @@ func (obj *PostTextMarkdownToPdf413Response) GetActualInstance() (interface{}) {
 
 // Get the actual instance value
 func (obj PostTextMarkdownToPdf413Response) GetActualInstanceValue() (interface{}) {
-	if obj.Markdown != nil {
-		return *obj.Markdown
-	}
-
 	if obj.PostTextMarkdownToPdf413ResponseOneOf != nil {
 		return *obj.PostTextMarkdownToPdf413ResponseOneOf
+	}
+
+	if obj.PostTextMarkdownToPdf413ResponseOneOf1 != nil {
+		return *obj.PostTextMarkdownToPdf413ResponseOneOf1
 	}
 
 	// all schemas are nil

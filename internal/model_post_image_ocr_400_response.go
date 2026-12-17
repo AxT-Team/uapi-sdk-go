@@ -18,16 +18,9 @@ import (
 
 // PostImageOcr400Response - struct for PostImageOcr400Response
 type PostImageOcr400Response struct {
-	Base64 *Base64
 	PostImageOcr400ResponseOneOf *PostImageOcr400ResponseOneOf
 	PostImageOcr400ResponseOneOf1 *PostImageOcr400ResponseOneOf1
-}
-
-// Base64AsPostImageOcr400Response is a convenience function that returns Base64 wrapped in PostImageOcr400Response
-func Base64AsPostImageOcr400Response(v *Base64) PostImageOcr400Response {
-	return PostImageOcr400Response{
-		Base64: v,
-	}
+	PostImageOcr400ResponseOneOf2 *PostImageOcr400ResponseOneOf2
 }
 
 // PostImageOcr400ResponseOneOfAsPostImageOcr400Response is a convenience function that returns PostImageOcr400ResponseOneOf wrapped in PostImageOcr400Response
@@ -44,28 +37,18 @@ func PostImageOcr400ResponseOneOf1AsPostImageOcr400Response(v *PostImageOcr400Re
 	}
 }
 
+// PostImageOcr400ResponseOneOf2AsPostImageOcr400Response is a convenience function that returns PostImageOcr400ResponseOneOf2 wrapped in PostImageOcr400Response
+func PostImageOcr400ResponseOneOf2AsPostImageOcr400Response(v *PostImageOcr400ResponseOneOf2) PostImageOcr400Response {
+	return PostImageOcr400Response{
+		PostImageOcr400ResponseOneOf2: v,
+	}
+}
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *PostImageOcr400Response) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into Base64
-	err = newStrictDecoder(data).Decode(&dst.Base64)
-	if err == nil {
-		jsonBase64, _ := json.Marshal(dst.Base64)
-		if string(jsonBase64) == "{}" { // empty struct
-			dst.Base64 = nil
-		} else {
-			if err = validator.Validate(dst.Base64); err != nil {
-				dst.Base64 = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.Base64 = nil
-	}
-
 	// try to unmarshal data into PostImageOcr400ResponseOneOf
 	err = newStrictDecoder(data).Decode(&dst.PostImageOcr400ResponseOneOf)
 	if err == nil {
@@ -100,11 +83,28 @@ func (dst *PostImageOcr400Response) UnmarshalJSON(data []byte) error {
 		dst.PostImageOcr400ResponseOneOf1 = nil
 	}
 
+	// try to unmarshal data into PostImageOcr400ResponseOneOf2
+	err = newStrictDecoder(data).Decode(&dst.PostImageOcr400ResponseOneOf2)
+	if err == nil {
+		jsonPostImageOcr400ResponseOneOf2, _ := json.Marshal(dst.PostImageOcr400ResponseOneOf2)
+		if string(jsonPostImageOcr400ResponseOneOf2) == "{}" { // empty struct
+			dst.PostImageOcr400ResponseOneOf2 = nil
+		} else {
+			if err = validator.Validate(dst.PostImageOcr400ResponseOneOf2); err != nil {
+				dst.PostImageOcr400ResponseOneOf2 = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.PostImageOcr400ResponseOneOf2 = nil
+	}
+
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.Base64 = nil
 		dst.PostImageOcr400ResponseOneOf = nil
 		dst.PostImageOcr400ResponseOneOf1 = nil
+		dst.PostImageOcr400ResponseOneOf2 = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(PostImageOcr400Response)")
 	} else if match == 1 {
@@ -116,16 +116,16 @@ func (dst *PostImageOcr400Response) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src PostImageOcr400Response) MarshalJSON() ([]byte, error) {
-	if src.Base64 != nil {
-		return json.Marshal(&src.Base64)
-	}
-
 	if src.PostImageOcr400ResponseOneOf != nil {
 		return json.Marshal(&src.PostImageOcr400ResponseOneOf)
 	}
 
 	if src.PostImageOcr400ResponseOneOf1 != nil {
 		return json.Marshal(&src.PostImageOcr400ResponseOneOf1)
+	}
+
+	if src.PostImageOcr400ResponseOneOf2 != nil {
+		return json.Marshal(&src.PostImageOcr400ResponseOneOf2)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -136,10 +136,6 @@ func (obj *PostImageOcr400Response) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
-	if obj.Base64 != nil {
-		return obj.Base64
-	}
-
 	if obj.PostImageOcr400ResponseOneOf != nil {
 		return obj.PostImageOcr400ResponseOneOf
 	}
@@ -148,22 +144,26 @@ func (obj *PostImageOcr400Response) GetActualInstance() (interface{}) {
 		return obj.PostImageOcr400ResponseOneOf1
 	}
 
+	if obj.PostImageOcr400ResponseOneOf2 != nil {
+		return obj.PostImageOcr400ResponseOneOf2
+	}
+
 	// all schemas are nil
 	return nil
 }
 
 // Get the actual instance value
 func (obj PostImageOcr400Response) GetActualInstanceValue() (interface{}) {
-	if obj.Base64 != nil {
-		return *obj.Base64
-	}
-
 	if obj.PostImageOcr400ResponseOneOf != nil {
 		return *obj.PostImageOcr400ResponseOneOf
 	}
 
 	if obj.PostImageOcr400ResponseOneOf1 != nil {
 		return *obj.PostImageOcr400ResponseOneOf1
+	}
+
+	if obj.PostImageOcr400ResponseOneOf2 != nil {
+		return *obj.PostImageOcr400ResponseOneOf2
 	}
 
 	// all schemas are nil

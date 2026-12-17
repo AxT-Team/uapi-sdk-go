@@ -18,33 +18,26 @@ import (
 
 // PostTextMarkdownToPdf400Response - struct for PostTextMarkdownToPdf400Response
 type PostTextMarkdownToPdf400Response struct {
-	HTML *HTML
-	Markdown *Markdown
 	PostTextMarkdownToHtml400ResponseOneOf *PostTextMarkdownToHtml400ResponseOneOf
+	PostTextMarkdownToHtml400ResponseOneOf1 *PostTextMarkdownToHtml400ResponseOneOf1
 	PostTextMarkdownToPdf400ResponseOneOf *PostTextMarkdownToPdf400ResponseOneOf
 	PostTextMarkdownToPdf400ResponseOneOf1 *PostTextMarkdownToPdf400ResponseOneOf1
 	PostTextMarkdownToPdf400ResponseOneOf2 *PostTextMarkdownToPdf400ResponseOneOf2
 	PostTextMarkdownToPdf400ResponseOneOf3 *PostTextMarkdownToPdf400ResponseOneOf3
-}
-
-// HTMLAsPostTextMarkdownToPdf400Response is a convenience function that returns HTML wrapped in PostTextMarkdownToPdf400Response
-func HTMLAsPostTextMarkdownToPdf400Response(v *HTML) PostTextMarkdownToPdf400Response {
-	return PostTextMarkdownToPdf400Response{
-		HTML: v,
-	}
-}
-
-// MarkdownAsPostTextMarkdownToPdf400Response is a convenience function that returns Markdown wrapped in PostTextMarkdownToPdf400Response
-func MarkdownAsPostTextMarkdownToPdf400Response(v *Markdown) PostTextMarkdownToPdf400Response {
-	return PostTextMarkdownToPdf400Response{
-		Markdown: v,
-	}
+	PostTextMarkdownToPdf400ResponseOneOf4 *PostTextMarkdownToPdf400ResponseOneOf4
 }
 
 // PostTextMarkdownToHtml400ResponseOneOfAsPostTextMarkdownToPdf400Response is a convenience function that returns PostTextMarkdownToHtml400ResponseOneOf wrapped in PostTextMarkdownToPdf400Response
 func PostTextMarkdownToHtml400ResponseOneOfAsPostTextMarkdownToPdf400Response(v *PostTextMarkdownToHtml400ResponseOneOf) PostTextMarkdownToPdf400Response {
 	return PostTextMarkdownToPdf400Response{
 		PostTextMarkdownToHtml400ResponseOneOf: v,
+	}
+}
+
+// PostTextMarkdownToHtml400ResponseOneOf1AsPostTextMarkdownToPdf400Response is a convenience function that returns PostTextMarkdownToHtml400ResponseOneOf1 wrapped in PostTextMarkdownToPdf400Response
+func PostTextMarkdownToHtml400ResponseOneOf1AsPostTextMarkdownToPdf400Response(v *PostTextMarkdownToHtml400ResponseOneOf1) PostTextMarkdownToPdf400Response {
+	return PostTextMarkdownToPdf400Response{
+		PostTextMarkdownToHtml400ResponseOneOf1: v,
 	}
 }
 
@@ -76,45 +69,18 @@ func PostTextMarkdownToPdf400ResponseOneOf3AsPostTextMarkdownToPdf400Response(v 
 	}
 }
 
+// PostTextMarkdownToPdf400ResponseOneOf4AsPostTextMarkdownToPdf400Response is a convenience function that returns PostTextMarkdownToPdf400ResponseOneOf4 wrapped in PostTextMarkdownToPdf400Response
+func PostTextMarkdownToPdf400ResponseOneOf4AsPostTextMarkdownToPdf400Response(v *PostTextMarkdownToPdf400ResponseOneOf4) PostTextMarkdownToPdf400Response {
+	return PostTextMarkdownToPdf400Response{
+		PostTextMarkdownToPdf400ResponseOneOf4: v,
+	}
+}
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *PostTextMarkdownToPdf400Response) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into HTML
-	err = newStrictDecoder(data).Decode(&dst.HTML)
-	if err == nil {
-		jsonHTML, _ := json.Marshal(dst.HTML)
-		if string(jsonHTML) == "{}" { // empty struct
-			dst.HTML = nil
-		} else {
-			if err = validator.Validate(dst.HTML); err != nil {
-				dst.HTML = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.HTML = nil
-	}
-
-	// try to unmarshal data into Markdown
-	err = newStrictDecoder(data).Decode(&dst.Markdown)
-	if err == nil {
-		jsonMarkdown, _ := json.Marshal(dst.Markdown)
-		if string(jsonMarkdown) == "{}" { // empty struct
-			dst.Markdown = nil
-		} else {
-			if err = validator.Validate(dst.Markdown); err != nil {
-				dst.Markdown = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.Markdown = nil
-	}
-
 	// try to unmarshal data into PostTextMarkdownToHtml400ResponseOneOf
 	err = newStrictDecoder(data).Decode(&dst.PostTextMarkdownToHtml400ResponseOneOf)
 	if err == nil {
@@ -130,6 +96,23 @@ func (dst *PostTextMarkdownToPdf400Response) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.PostTextMarkdownToHtml400ResponseOneOf = nil
+	}
+
+	// try to unmarshal data into PostTextMarkdownToHtml400ResponseOneOf1
+	err = newStrictDecoder(data).Decode(&dst.PostTextMarkdownToHtml400ResponseOneOf1)
+	if err == nil {
+		jsonPostTextMarkdownToHtml400ResponseOneOf1, _ := json.Marshal(dst.PostTextMarkdownToHtml400ResponseOneOf1)
+		if string(jsonPostTextMarkdownToHtml400ResponseOneOf1) == "{}" { // empty struct
+			dst.PostTextMarkdownToHtml400ResponseOneOf1 = nil
+		} else {
+			if err = validator.Validate(dst.PostTextMarkdownToHtml400ResponseOneOf1); err != nil {
+				dst.PostTextMarkdownToHtml400ResponseOneOf1 = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.PostTextMarkdownToHtml400ResponseOneOf1 = nil
 	}
 
 	// try to unmarshal data into PostTextMarkdownToPdf400ResponseOneOf
@@ -200,15 +183,32 @@ func (dst *PostTextMarkdownToPdf400Response) UnmarshalJSON(data []byte) error {
 		dst.PostTextMarkdownToPdf400ResponseOneOf3 = nil
 	}
 
+	// try to unmarshal data into PostTextMarkdownToPdf400ResponseOneOf4
+	err = newStrictDecoder(data).Decode(&dst.PostTextMarkdownToPdf400ResponseOneOf4)
+	if err == nil {
+		jsonPostTextMarkdownToPdf400ResponseOneOf4, _ := json.Marshal(dst.PostTextMarkdownToPdf400ResponseOneOf4)
+		if string(jsonPostTextMarkdownToPdf400ResponseOneOf4) == "{}" { // empty struct
+			dst.PostTextMarkdownToPdf400ResponseOneOf4 = nil
+		} else {
+			if err = validator.Validate(dst.PostTextMarkdownToPdf400ResponseOneOf4); err != nil {
+				dst.PostTextMarkdownToPdf400ResponseOneOf4 = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.PostTextMarkdownToPdf400ResponseOneOf4 = nil
+	}
+
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.HTML = nil
-		dst.Markdown = nil
 		dst.PostTextMarkdownToHtml400ResponseOneOf = nil
+		dst.PostTextMarkdownToHtml400ResponseOneOf1 = nil
 		dst.PostTextMarkdownToPdf400ResponseOneOf = nil
 		dst.PostTextMarkdownToPdf400ResponseOneOf1 = nil
 		dst.PostTextMarkdownToPdf400ResponseOneOf2 = nil
 		dst.PostTextMarkdownToPdf400ResponseOneOf3 = nil
+		dst.PostTextMarkdownToPdf400ResponseOneOf4 = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(PostTextMarkdownToPdf400Response)")
 	} else if match == 1 {
@@ -220,16 +220,12 @@ func (dst *PostTextMarkdownToPdf400Response) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src PostTextMarkdownToPdf400Response) MarshalJSON() ([]byte, error) {
-	if src.HTML != nil {
-		return json.Marshal(&src.HTML)
-	}
-
-	if src.Markdown != nil {
-		return json.Marshal(&src.Markdown)
-	}
-
 	if src.PostTextMarkdownToHtml400ResponseOneOf != nil {
 		return json.Marshal(&src.PostTextMarkdownToHtml400ResponseOneOf)
+	}
+
+	if src.PostTextMarkdownToHtml400ResponseOneOf1 != nil {
+		return json.Marshal(&src.PostTextMarkdownToHtml400ResponseOneOf1)
 	}
 
 	if src.PostTextMarkdownToPdf400ResponseOneOf != nil {
@@ -248,6 +244,10 @@ func (src PostTextMarkdownToPdf400Response) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.PostTextMarkdownToPdf400ResponseOneOf3)
 	}
 
+	if src.PostTextMarkdownToPdf400ResponseOneOf4 != nil {
+		return json.Marshal(&src.PostTextMarkdownToPdf400ResponseOneOf4)
+	}
+
 	return nil, nil // no data in oneOf schemas
 }
 
@@ -256,16 +256,12 @@ func (obj *PostTextMarkdownToPdf400Response) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
-	if obj.HTML != nil {
-		return obj.HTML
-	}
-
-	if obj.Markdown != nil {
-		return obj.Markdown
-	}
-
 	if obj.PostTextMarkdownToHtml400ResponseOneOf != nil {
 		return obj.PostTextMarkdownToHtml400ResponseOneOf
+	}
+
+	if obj.PostTextMarkdownToHtml400ResponseOneOf1 != nil {
+		return obj.PostTextMarkdownToHtml400ResponseOneOf1
 	}
 
 	if obj.PostTextMarkdownToPdf400ResponseOneOf != nil {
@@ -284,22 +280,22 @@ func (obj *PostTextMarkdownToPdf400Response) GetActualInstance() (interface{}) {
 		return obj.PostTextMarkdownToPdf400ResponseOneOf3
 	}
 
+	if obj.PostTextMarkdownToPdf400ResponseOneOf4 != nil {
+		return obj.PostTextMarkdownToPdf400ResponseOneOf4
+	}
+
 	// all schemas are nil
 	return nil
 }
 
 // Get the actual instance value
 func (obj PostTextMarkdownToPdf400Response) GetActualInstanceValue() (interface{}) {
-	if obj.HTML != nil {
-		return *obj.HTML
-	}
-
-	if obj.Markdown != nil {
-		return *obj.Markdown
-	}
-
 	if obj.PostTextMarkdownToHtml400ResponseOneOf != nil {
 		return *obj.PostTextMarkdownToHtml400ResponseOneOf
+	}
+
+	if obj.PostTextMarkdownToHtml400ResponseOneOf1 != nil {
+		return *obj.PostTextMarkdownToHtml400ResponseOneOf1
 	}
 
 	if obj.PostTextMarkdownToPdf400ResponseOneOf != nil {
@@ -316,6 +312,10 @@ func (obj PostTextMarkdownToPdf400Response) GetActualInstanceValue() (interface{
 
 	if obj.PostTextMarkdownToPdf400ResponseOneOf3 != nil {
 		return *obj.PostTextMarkdownToPdf400ResponseOneOf3
+	}
+
+	if obj.PostTextMarkdownToPdf400ResponseOneOf4 != nil {
+		return *obj.PostTextMarkdownToPdf400ResponseOneOf4
 	}
 
 	// all schemas are nil

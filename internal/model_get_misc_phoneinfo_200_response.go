@@ -19,6 +19,8 @@ var _ MappedNullable = &GetMiscPhoneinfo200Response{}
 
 // GetMiscPhoneinfo200Response struct for GetMiscPhoneinfo200Response
 type GetMiscPhoneinfo200Response struct {
+	// 归属城市的固定电话区号，带前导 0 的字符串（如 `010`、`0755`）。直辖市统一返回北京 `010`、上海 `021`、天津 `022`、重庆 `023`；港澳台、特殊号段或无法识别城市时返回空字符串。
+	AreaCode *string `json:"area_code,omitempty"`
 	City *string `json:"city,omitempty"`
 	Province *string `json:"province,omitempty"`
 	// 运营商名称。
@@ -40,6 +42,38 @@ func NewGetMiscPhoneinfo200Response() *GetMiscPhoneinfo200Response {
 func NewGetMiscPhoneinfo200ResponseWithDefaults() *GetMiscPhoneinfo200Response {
 	this := GetMiscPhoneinfo200Response{}
 	return &this
+}
+
+// GetAreaCode returns the AreaCode field value if set, zero value otherwise.
+func (o *GetMiscPhoneinfo200Response) GetAreaCode() string {
+	if o == nil || IsNil(o.AreaCode) {
+		var ret string
+		return ret
+	}
+	return *o.AreaCode
+}
+
+// GetAreaCodeOk returns a tuple with the AreaCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetMiscPhoneinfo200Response) GetAreaCodeOk() (*string, bool) {
+	if o == nil || IsNil(o.AreaCode) {
+		return nil, false
+	}
+	return o.AreaCode, true
+}
+
+// HasAreaCode returns a boolean if a field has been set.
+func (o *GetMiscPhoneinfo200Response) HasAreaCode() bool {
+	if o != nil && !IsNil(o.AreaCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetAreaCode gets a reference to the given string and assigns it to the AreaCode field.
+func (o *GetMiscPhoneinfo200Response) SetAreaCode(v string) {
+	o.AreaCode = &v
 }
 
 // GetCity returns the City field value if set, zero value otherwise.
@@ -148,6 +182,9 @@ func (o GetMiscPhoneinfo200Response) MarshalJSON() ([]byte, error) {
 
 func (o GetMiscPhoneinfo200Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AreaCode) {
+		toSerialize["area_code"] = o.AreaCode
+	}
 	if !IsNil(o.City) {
 		toSerialize["city"] = o.City
 	}

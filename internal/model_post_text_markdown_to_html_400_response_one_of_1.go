@@ -17,7 +17,7 @@ import (
 // checks if the PostTextMarkdownToHtml400ResponseOneOf1 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PostTextMarkdownToHtml400ResponseOneOf1{}
 
-// PostTextMarkdownToHtml400ResponseOneOf1 struct for PostTextMarkdownToHtml400ResponseOneOf1
+// PostTextMarkdownToHtml400ResponseOneOf1 缺少 Markdown 文本
 type PostTextMarkdownToHtml400ResponseOneOf1 struct {
 	Code *string `json:"code,omitempty"`
 	Message *string `json:"message,omitempty"`

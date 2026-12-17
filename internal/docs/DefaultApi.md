@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**GetSearchEngines**](DefaultApi.md#GetSearchEngines) | **Get** /search/engines | 搜索引擎配置
 [**GetSensitiveWordAnalyzeQuery**](DefaultApi.md#GetSensitiveWordAnalyzeQuery) | **Get** /sensitive-word/analyze-query | 敏感词分析 (GET)
+[**PostExecutionRun**](DefaultApi.md#PostExecutionRun) | **Post** /execution/run | 在线运行代码
 [**PostSearchAggregate**](DefaultApi.md#PostSearchAggregate) | **Post** /search/aggregate | 智能搜索
 [**PostSensitiveWordAnalyze**](DefaultApi.md#PostSensitiveWordAnalyze) | **Post** /sensitive-word/analyze | 分析敏感词
 [**PostSensitiveWordQuickCheck**](DefaultApi.md#PostSensitiveWordQuickCheck) | **Post** /text/profanitycheck | 敏感词检测（快速）
@@ -139,6 +140,73 @@ No authorization required
 [[Back to README]](../README.md)
 
 
+## PostExecutionRun
+
+> PostExecutionRun200Response PostExecutionRun(ctx).PostExecutionRunRequest(postExecutionRunRequest).Execute()
+
+在线运行代码
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	postExecutionRunRequest := *openapiclient.NewPostExecutionRunRequest("name = input()
+print(f"Hello, {name}!")", "python") // PostExecutionRunRequest | 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DefaultApi.PostExecutionRun(context.Background()).PostExecutionRunRequest(postExecutionRunRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DefaultApi.PostExecutionRun``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PostExecutionRun`: PostExecutionRun200Response
+	fmt.Fprintf(os.Stdout, "Response from `DefaultApi.PostExecutionRun`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPostExecutionRunRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **postExecutionRunRequest** | [**PostExecutionRunRequest**](PostExecutionRunRequest.md) | 包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。 | 
+
+### Return type
+
+[**PostExecutionRun200Response**](PostExecutionRun200Response.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## PostSearchAggregate
 
 > PostSearchAggregate200Response PostSearchAggregate(ctx).PostSearchAggregateRequest(postSearchAggregateRequest).Execute()
@@ -226,7 +294,7 @@ import (
 )
 
 func main() {
-	postSensitiveWordAnalyzeRequest := *openapiclient.NewPostSensitiveWordAnalyzeRequest([]string{"Keywords_example"}) // PostSensitiveWordAnalyzeRequest | 包含待检测关键词列表 `keywords` 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。
+	postSensitiveWordAnalyzeRequest := *openapiclient.NewPostSensitiveWordAnalyzeRequest() // PostSensitiveWordAnalyzeRequest | 包含待检测关键词 `keyword` 的 JSON 对象。最长 1,000 字符。
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -251,7 +319,7 @@ Other parameters are passed through a pointer to a apiPostSensitiveWordAnalyzeRe
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **postSensitiveWordAnalyzeRequest** | [**PostSensitiveWordAnalyzeRequest**](PostSensitiveWordAnalyzeRequest.md) | 包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。 | 
+ **postSensitiveWordAnalyzeRequest** | [**PostSensitiveWordAnalyzeRequest**](PostSensitiveWordAnalyzeRequest.md) | 包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。 | 
 
 ### Return type
 

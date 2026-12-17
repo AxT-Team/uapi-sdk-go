@@ -180,6 +180,7 @@ type ApiGetDictionaryLookupRequest struct {
 	ApiService *DictionaryAPIService
 	word *string
 	lang *string
+	engine *string
 }
 
 // 要查询的英文单词，长度不超过 64 个字符。
@@ -191,6 +192,12 @@ func (r ApiGetDictionaryLookupRequest) Word(word string) ApiGetDictionaryLookupR
 // 目标语种。目前仅支持 en（默认）。
 func (r ApiGetDictionaryLookupRequest) Lang(lang string) ApiGetDictionaryLookupRequest {
 	r.lang = &lang
+	return r
+}
+
+// 查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。
+func (r ApiGetDictionaryLookupRequest) Engine(engine string) ApiGetDictionaryLookupRequest {
+	r.engine = &engine
 	return r
 }
 
@@ -256,6 +263,9 @@ func (a *DictionaryAPIService) GetDictionaryLookupExecute(r ApiGetDictionaryLook
         parameterAddToHeaderOrQuery(localVarQueryParams, "lang", defaultValue, "form", "")
         r.lang = &defaultValue
 	}
+	if r.engine != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "engine", r.engine, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -308,6 +318,152 @@ func (a *DictionaryAPIService) GetDictionaryLookupExecute(r ApiGetDictionaryLook
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
 			var v GetDictionaryLookup502Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetDictionarySuggestRequest struct {
+	ctx context.Context
+	ApiService *DictionaryAPIService
+	q *string
+	limit *int32
+}
+
+// 要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。
+func (r ApiGetDictionarySuggestRequest) Q(q string) ApiGetDictionarySuggestRequest {
+	r.q = &q
+	return r
+}
+
+// 最多返回多少条候选词。默认 10，最大 30。
+func (r ApiGetDictionarySuggestRequest) Limit(limit int32) ApiGetDictionarySuggestRequest {
+	r.limit = &limit
+	return r
+}
+
+func (r ApiGetDictionarySuggestRequest) Execute() (*GetDictionarySuggest200Response, *http.Response, error) {
+	return r.ApiService.GetDictionarySuggestExecute(r)
+}
+
+/*
+GetDictionarySuggest 词典推荐语
+
+想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。
+
+## 功能概述
+传入用户正在输入的前缀 `q`（也兼容参数名 `word`），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。
+
+## 返回内容涵盖
+- **query**：本次实际参与匹配的查询前缀。
+- **count**：返回的候选词数量。
+- **suggestions**：推荐列表数组。每项包含 `word`（候选词）和可选的 `meaning`（简短释义）。
+
+## 使用须知
+**空结果处理**
+当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 `suggestions` 会是一个空数组 `[]`。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetDictionarySuggestRequest
+*/
+func (a *DictionaryAPIService) GetDictionarySuggest(ctx context.Context) ApiGetDictionarySuggestRequest {
+	return ApiGetDictionarySuggestRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return GetDictionarySuggest200Response
+func (a *DictionaryAPIService) GetDictionarySuggestExecute(r ApiGetDictionarySuggestRequest) (*GetDictionarySuggest200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetDictionarySuggest200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DictionaryAPIService.GetDictionarySuggest")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/dictionary/suggest"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.q == nil {
+		return localVarReturnValue, nil, reportError("q is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "q", r.q, "form", "")
+	if r.limit != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	} else {
+        var defaultValue int32 = 10
+        parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
+        r.limit = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 502 {
+			var v GetDictionarySuggest502Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

@@ -12,8 +12,6 @@ package uapi
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the PostSensitiveWordAnalyzeRequest type satisfies the MappedNullable interface at compile time
@@ -21,19 +19,18 @@ var _ MappedNullable = &PostSensitiveWordAnalyzeRequest{}
 
 // PostSensitiveWordAnalyzeRequest struct for PostSensitiveWordAnalyzeRequest
 type PostSensitiveWordAnalyzeRequest struct {
-	// 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
-	Keywords []string `json:"keywords"`
+	// 要分析的单个关键词。最长 1,000 字符。
+	Keyword *string `json:"keyword,omitempty"`
+	// 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
+	Keywords []string `json:"keywords,omitempty"`
 }
-
-type _PostSensitiveWordAnalyzeRequest PostSensitiveWordAnalyzeRequest
 
 // NewPostSensitiveWordAnalyzeRequest instantiates a new PostSensitiveWordAnalyzeRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPostSensitiveWordAnalyzeRequest(keywords []string) *PostSensitiveWordAnalyzeRequest {
+func NewPostSensitiveWordAnalyzeRequest() *PostSensitiveWordAnalyzeRequest {
 	this := PostSensitiveWordAnalyzeRequest{}
-	this.Keywords = keywords
 	return &this
 }
 
@@ -45,26 +42,66 @@ func NewPostSensitiveWordAnalyzeRequestWithDefaults() *PostSensitiveWordAnalyzeR
 	return &this
 }
 
-// GetKeywords returns the Keywords field value
+// GetKeyword returns the Keyword field value if set, zero value otherwise.
+func (o *PostSensitiveWordAnalyzeRequest) GetKeyword() string {
+	if o == nil || IsNil(o.Keyword) {
+		var ret string
+		return ret
+	}
+	return *o.Keyword
+}
+
+// GetKeywordOk returns a tuple with the Keyword field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PostSensitiveWordAnalyzeRequest) GetKeywordOk() (*string, bool) {
+	if o == nil || IsNil(o.Keyword) {
+		return nil, false
+	}
+	return o.Keyword, true
+}
+
+// HasKeyword returns a boolean if a field has been set.
+func (o *PostSensitiveWordAnalyzeRequest) HasKeyword() bool {
+	if o != nil && !IsNil(o.Keyword) {
+		return true
+	}
+
+	return false
+}
+
+// SetKeyword gets a reference to the given string and assigns it to the Keyword field.
+func (o *PostSensitiveWordAnalyzeRequest) SetKeyword(v string) {
+	o.Keyword = &v
+}
+
+// GetKeywords returns the Keywords field value if set, zero value otherwise.
 func (o *PostSensitiveWordAnalyzeRequest) GetKeywords() []string {
-	if o == nil {
+	if o == nil || IsNil(o.Keywords) {
 		var ret []string
 		return ret
 	}
-
 	return o.Keywords
 }
 
-// GetKeywordsOk returns a tuple with the Keywords field value
+// GetKeywordsOk returns a tuple with the Keywords field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *PostSensitiveWordAnalyzeRequest) GetKeywordsOk() ([]string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Keywords) {
 		return nil, false
 	}
 	return o.Keywords, true
 }
 
-// SetKeywords sets field value
+// HasKeywords returns a boolean if a field has been set.
+func (o *PostSensitiveWordAnalyzeRequest) HasKeywords() bool {
+	if o != nil && !IsNil(o.Keywords) {
+		return true
+	}
+
+	return false
+}
+
+// SetKeywords gets a reference to the given []string and assigns it to the Keywords field.
 func (o *PostSensitiveWordAnalyzeRequest) SetKeywords(v []string) {
 	o.Keywords = v
 }
@@ -79,45 +116,13 @@ func (o PostSensitiveWordAnalyzeRequest) MarshalJSON() ([]byte, error) {
 
 func (o PostSensitiveWordAnalyzeRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["keywords"] = o.Keywords
+	if !IsNil(o.Keyword) {
+		toSerialize["keyword"] = o.Keyword
+	}
+	if !IsNil(o.Keywords) {
+		toSerialize["keywords"] = o.Keywords
+	}
 	return toSerialize, nil
-}
-
-func (o *PostSensitiveWordAnalyzeRequest) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"keywords",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varPostSensitiveWordAnalyzeRequest := _PostSensitiveWordAnalyzeRequest{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varPostSensitiveWordAnalyzeRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = PostSensitiveWordAnalyzeRequest(varPostSensitiveWordAnalyzeRequest)
-
-	return err
 }
 
 type NullablePostSensitiveWordAnalyzeRequest struct {

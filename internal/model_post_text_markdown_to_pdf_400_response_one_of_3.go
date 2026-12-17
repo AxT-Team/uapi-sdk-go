@@ -17,7 +17,7 @@ import (
 // checks if the PostTextMarkdownToPdf400ResponseOneOf3 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PostTextMarkdownToPdf400ResponseOneOf3{}
 
-// PostTextMarkdownToPdf400ResponseOneOf3 struct for PostTextMarkdownToPdf400ResponseOneOf3
+// PostTextMarkdownToPdf400ResponseOneOf3 图片地址不支持
 type PostTextMarkdownToPdf400ResponseOneOf3 struct {
 	Code *string `json:"code,omitempty"`
 	Message *string `json:"message,omitempty"`

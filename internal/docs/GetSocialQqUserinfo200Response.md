@@ -21,10 +21,10 @@ Name | Type | Description | Notes
 **PrivilegeIcons** | Pointer to [**GetSocialQqUserinfo200ResponsePrivilegeIcons**](GetSocialQqUserinfo200ResponsePrivilegeIcons.md) |  | [optional] 
 **Qid** | Pointer to **string** | QQ个性域名 | [optional] 
 **Qq** | Pointer to **string** | QQ号 | [optional] 
-**QqLevel** | Pointer to **NullableInt32** | QQ等级。用户隐藏时返回 null | [optional] 
-**RegTime** | Pointer to **string** | 注册时间（ISO 8601格式） | [optional] 
+**QqLevel** | Pointer to **interface{}** | QQ等级。用户隐藏时返回 null | [optional] 
+**RegTime** | Pointer to **string** | QQ 注册时间（ISO 8601 格式） | [optional] 
 **Sex** | Pointer to **string** | 性别 | [optional] 
-**VideoVipLevel** | Pointer to **int32** | 腾讯影视会员等级（可选） | [optional] 
+**VideoVipLevel** | Pointer to **int32** | 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略 | [optional] 
 **VipLevel** | Pointer to **int32** | VIP等级 | [optional] 
 **VipStatus** | Pointer to **int32** | 会员开通状态 | [optional] 
 **VipType** | Pointer to **int32** | 会员类型 | [optional] 
@@ -476,20 +476,20 @@ HasQq returns a boolean if a field has been set.
 
 ### GetQqLevel
 
-`func (o *GetSocialQqUserinfo200Response) GetQqLevel() int32`
+`func (o *GetSocialQqUserinfo200Response) GetQqLevel() interface{}`
 
 GetQqLevel returns the QqLevel field if non-nil, zero value otherwise.
 
 ### GetQqLevelOk
 
-`func (o *GetSocialQqUserinfo200Response) GetQqLevelOk() (*int32, bool)`
+`func (o *GetSocialQqUserinfo200Response) GetQqLevelOk() (*interface{}, bool)`
 
 GetQqLevelOk returns a tuple with the QqLevel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQqLevel
 
-`func (o *GetSocialQqUserinfo200Response) SetQqLevel(v int32)`
+`func (o *GetSocialQqUserinfo200Response) SetQqLevel(v interface{})`
 
 SetQqLevel sets QqLevel field to given value.
 

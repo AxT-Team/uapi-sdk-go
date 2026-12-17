@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **List** | Pointer to [**[]GetMiscHotboard200ResponseOneOfListInner**](GetMiscHotboard200ResponseOneOfListInner.md) | 热榜条目列表。 | [optional] 
 **SnapshotTime** | Pointer to **int32** | 时光机模式返回的快照实际时间戳（毫秒）。当前热榜模式下通常不返回。 | [optional] 
 **Type** | Pointer to **string** |  | [optional] 
-**UpdateTime** | Pointer to **string** | 热榜更新时间。时光机模式下对应返回快照的更新时间。 | [optional] 
+**UpdateTime** | Pointer to **string** | 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。 | [optional] 
 
 ## Methods
 

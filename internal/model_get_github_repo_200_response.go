@@ -46,7 +46,7 @@ type GetGithubRepo200Response struct {
 	Language *string `json:"language,omitempty"`
 	// 语言统计（键为语言名，值为代码字节数）。
 	Languages *map[string]int32 `json:"languages,omitempty"`
-	LatestRelease NullableGetGithubRepo200ResponseLatestRelease `json:"latest_release,omitempty"`
+	LatestRelease *GetGithubRepo200ResponseLatestRelease `json:"latest_release,omitempty"`
 	// 开源许可证名称。
 	License *string `json:"license,omitempty"`
 	// 维护者列表（根据默认分支近期提交推断）。
@@ -118,9 +118,9 @@ func (o *GetGithubRepo200Response) SetArchived(v bool) {
 	o.Archived = &v
 }
 
-// GetCollaborators returns the Collaborators field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetCollaborators returns the Collaborators field value if set, zero value otherwise.
 func (o *GetGithubRepo200Response) GetCollaborators() []GetGithubRepo200ResponseCollaboratorsInner {
-	if o == nil {
+	if o == nil || IsNil(o.Collaborators) {
 		var ret []GetGithubRepo200ResponseCollaboratorsInner
 		return ret
 	}
@@ -129,7 +129,6 @@ func (o *GetGithubRepo200Response) GetCollaborators() []GetGithubRepo200Response
 
 // GetCollaboratorsOk returns a tuple with the Collaborators field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetGithubRepo200Response) GetCollaboratorsOk() ([]GetGithubRepo200ResponseCollaboratorsInner, bool) {
 	if o == nil || IsNil(o.Collaborators) {
 		return nil, false
@@ -503,46 +502,36 @@ func (o *GetGithubRepo200Response) SetLanguages(v map[string]int32) {
 	o.Languages = &v
 }
 
-// GetLatestRelease returns the LatestRelease field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetLatestRelease returns the LatestRelease field value if set, zero value otherwise.
 func (o *GetGithubRepo200Response) GetLatestRelease() GetGithubRepo200ResponseLatestRelease {
-	if o == nil || IsNil(o.LatestRelease.Get()) {
+	if o == nil || IsNil(o.LatestRelease) {
 		var ret GetGithubRepo200ResponseLatestRelease
 		return ret
 	}
-	return *o.LatestRelease.Get()
+	return *o.LatestRelease
 }
 
 // GetLatestReleaseOk returns a tuple with the LatestRelease field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetGithubRepo200Response) GetLatestReleaseOk() (*GetGithubRepo200ResponseLatestRelease, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.LatestRelease) {
 		return nil, false
 	}
-	return o.LatestRelease.Get(), o.LatestRelease.IsSet()
+	return o.LatestRelease, true
 }
 
 // HasLatestRelease returns a boolean if a field has been set.
 func (o *GetGithubRepo200Response) HasLatestRelease() bool {
-	if o != nil && o.LatestRelease.IsSet() {
+	if o != nil && !IsNil(o.LatestRelease) {
 		return true
 	}
 
 	return false
 }
 
-// SetLatestRelease gets a reference to the given NullableGetGithubRepo200ResponseLatestRelease and assigns it to the LatestRelease field.
+// SetLatestRelease gets a reference to the given GetGithubRepo200ResponseLatestRelease and assigns it to the LatestRelease field.
 func (o *GetGithubRepo200Response) SetLatestRelease(v GetGithubRepo200ResponseLatestRelease) {
-	o.LatestRelease.Set(&v)
-}
-// SetLatestReleaseNil sets the value for LatestRelease to be an explicit nil
-func (o *GetGithubRepo200Response) SetLatestReleaseNil() {
-	o.LatestRelease.Set(nil)
-}
-
-// UnsetLatestRelease ensures that no value is present for LatestRelease, not even an explicit nil
-func (o *GetGithubRepo200Response) UnsetLatestRelease() {
-	o.LatestRelease.Unset()
+	o.LatestRelease = &v
 }
 
 // GetLicense returns the License field value if set, zero value otherwise.
@@ -878,7 +867,7 @@ func (o GetGithubRepo200Response) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Archived) {
 		toSerialize["archived"] = o.Archived
 	}
-	if o.Collaborators != nil {
+	if !IsNil(o.Collaborators) {
 		toSerialize["collaborators"] = o.Collaborators
 	}
 	if !IsNil(o.CreatedAt) {
@@ -914,8 +903,8 @@ func (o GetGithubRepo200Response) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Languages) {
 		toSerialize["languages"] = o.Languages
 	}
-	if o.LatestRelease.IsSet() {
-		toSerialize["latest_release"] = o.LatestRelease.Get()
+	if !IsNil(o.LatestRelease) {
+		toSerialize["latest_release"] = o.LatestRelease
 	}
 	if !IsNil(o.License) {
 		toSerialize["license"] = o.License

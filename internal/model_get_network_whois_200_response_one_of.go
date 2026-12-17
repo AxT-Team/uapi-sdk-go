@@ -19,6 +19,8 @@ var _ MappedNullable = &GetNetworkWhois200ResponseOneOf{}
 
 // GetNetworkWhois200ResponseOneOf ### 文本格式响应 当 `format=text` 或未指定时，`whois` 字段包含原始的WHOIS查询文本。这保留了最完整的信息，适合需要自行解析或展示原始数据的场景。
 type GetNetworkWhois200ResponseOneOf struct {
+	// 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+	Registered *bool `json:"registered,omitempty"`
 	// WHOIS 原始文本，返回未经处理的原始 WHOIS 查询结果文本。
 	Whois *string `json:"whois,omitempty"`
 }
@@ -38,6 +40,38 @@ func NewGetNetworkWhois200ResponseOneOf() *GetNetworkWhois200ResponseOneOf {
 func NewGetNetworkWhois200ResponseOneOfWithDefaults() *GetNetworkWhois200ResponseOneOf {
 	this := GetNetworkWhois200ResponseOneOf{}
 	return &this
+}
+
+// GetRegistered returns the Registered field value if set, zero value otherwise.
+func (o *GetNetworkWhois200ResponseOneOf) GetRegistered() bool {
+	if o == nil || IsNil(o.Registered) {
+		var ret bool
+		return ret
+	}
+	return *o.Registered
+}
+
+// GetRegisteredOk returns a tuple with the Registered field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetNetworkWhois200ResponseOneOf) GetRegisteredOk() (*bool, bool) {
+	if o == nil || IsNil(o.Registered) {
+		return nil, false
+	}
+	return o.Registered, true
+}
+
+// HasRegistered returns a boolean if a field has been set.
+func (o *GetNetworkWhois200ResponseOneOf) HasRegistered() bool {
+	if o != nil && !IsNil(o.Registered) {
+		return true
+	}
+
+	return false
+}
+
+// SetRegistered gets a reference to the given bool and assigns it to the Registered field.
+func (o *GetNetworkWhois200ResponseOneOf) SetRegistered(v bool) {
+	o.Registered = &v
 }
 
 // GetWhois returns the Whois field value if set, zero value otherwise.
@@ -82,6 +116,9 @@ func (o GetNetworkWhois200ResponseOneOf) MarshalJSON() ([]byte, error) {
 
 func (o GetNetworkWhois200ResponseOneOf) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Registered) {
+		toSerialize["registered"] = o.Registered
+	}
 	if !IsNil(o.Whois) {
 		toSerialize["whois"] = o.Whois
 	}

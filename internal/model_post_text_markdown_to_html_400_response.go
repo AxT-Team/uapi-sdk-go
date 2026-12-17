@@ -18,16 +18,9 @@ import (
 
 // PostTextMarkdownToHtml400Response - struct for PostTextMarkdownToHtml400Response
 type PostTextMarkdownToHtml400Response struct {
-	Markdown *Markdown
 	PostTextMarkdownToHtml400ResponseOneOf *PostTextMarkdownToHtml400ResponseOneOf
 	PostTextMarkdownToHtml400ResponseOneOf1 *PostTextMarkdownToHtml400ResponseOneOf1
-}
-
-// MarkdownAsPostTextMarkdownToHtml400Response is a convenience function that returns Markdown wrapped in PostTextMarkdownToHtml400Response
-func MarkdownAsPostTextMarkdownToHtml400Response(v *Markdown) PostTextMarkdownToHtml400Response {
-	return PostTextMarkdownToHtml400Response{
-		Markdown: v,
-	}
+	PostTextMarkdownToHtml400ResponseOneOf2 *PostTextMarkdownToHtml400ResponseOneOf2
 }
 
 // PostTextMarkdownToHtml400ResponseOneOfAsPostTextMarkdownToHtml400Response is a convenience function that returns PostTextMarkdownToHtml400ResponseOneOf wrapped in PostTextMarkdownToHtml400Response
@@ -44,28 +37,18 @@ func PostTextMarkdownToHtml400ResponseOneOf1AsPostTextMarkdownToHtml400Response(
 	}
 }
 
+// PostTextMarkdownToHtml400ResponseOneOf2AsPostTextMarkdownToHtml400Response is a convenience function that returns PostTextMarkdownToHtml400ResponseOneOf2 wrapped in PostTextMarkdownToHtml400Response
+func PostTextMarkdownToHtml400ResponseOneOf2AsPostTextMarkdownToHtml400Response(v *PostTextMarkdownToHtml400ResponseOneOf2) PostTextMarkdownToHtml400Response {
+	return PostTextMarkdownToHtml400Response{
+		PostTextMarkdownToHtml400ResponseOneOf2: v,
+	}
+}
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *PostTextMarkdownToHtml400Response) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into Markdown
-	err = newStrictDecoder(data).Decode(&dst.Markdown)
-	if err == nil {
-		jsonMarkdown, _ := json.Marshal(dst.Markdown)
-		if string(jsonMarkdown) == "{}" { // empty struct
-			dst.Markdown = nil
-		} else {
-			if err = validator.Validate(dst.Markdown); err != nil {
-				dst.Markdown = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.Markdown = nil
-	}
-
 	// try to unmarshal data into PostTextMarkdownToHtml400ResponseOneOf
 	err = newStrictDecoder(data).Decode(&dst.PostTextMarkdownToHtml400ResponseOneOf)
 	if err == nil {
@@ -100,11 +83,28 @@ func (dst *PostTextMarkdownToHtml400Response) UnmarshalJSON(data []byte) error {
 		dst.PostTextMarkdownToHtml400ResponseOneOf1 = nil
 	}
 
+	// try to unmarshal data into PostTextMarkdownToHtml400ResponseOneOf2
+	err = newStrictDecoder(data).Decode(&dst.PostTextMarkdownToHtml400ResponseOneOf2)
+	if err == nil {
+		jsonPostTextMarkdownToHtml400ResponseOneOf2, _ := json.Marshal(dst.PostTextMarkdownToHtml400ResponseOneOf2)
+		if string(jsonPostTextMarkdownToHtml400ResponseOneOf2) == "{}" { // empty struct
+			dst.PostTextMarkdownToHtml400ResponseOneOf2 = nil
+		} else {
+			if err = validator.Validate(dst.PostTextMarkdownToHtml400ResponseOneOf2); err != nil {
+				dst.PostTextMarkdownToHtml400ResponseOneOf2 = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.PostTextMarkdownToHtml400ResponseOneOf2 = nil
+	}
+
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.Markdown = nil
 		dst.PostTextMarkdownToHtml400ResponseOneOf = nil
 		dst.PostTextMarkdownToHtml400ResponseOneOf1 = nil
+		dst.PostTextMarkdownToHtml400ResponseOneOf2 = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(PostTextMarkdownToHtml400Response)")
 	} else if match == 1 {
@@ -116,16 +116,16 @@ func (dst *PostTextMarkdownToHtml400Response) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src PostTextMarkdownToHtml400Response) MarshalJSON() ([]byte, error) {
-	if src.Markdown != nil {
-		return json.Marshal(&src.Markdown)
-	}
-
 	if src.PostTextMarkdownToHtml400ResponseOneOf != nil {
 		return json.Marshal(&src.PostTextMarkdownToHtml400ResponseOneOf)
 	}
 
 	if src.PostTextMarkdownToHtml400ResponseOneOf1 != nil {
 		return json.Marshal(&src.PostTextMarkdownToHtml400ResponseOneOf1)
+	}
+
+	if src.PostTextMarkdownToHtml400ResponseOneOf2 != nil {
+		return json.Marshal(&src.PostTextMarkdownToHtml400ResponseOneOf2)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -136,10 +136,6 @@ func (obj *PostTextMarkdownToHtml400Response) GetActualInstance() (interface{}) 
 	if obj == nil {
 		return nil
 	}
-	if obj.Markdown != nil {
-		return obj.Markdown
-	}
-
 	if obj.PostTextMarkdownToHtml400ResponseOneOf != nil {
 		return obj.PostTextMarkdownToHtml400ResponseOneOf
 	}
@@ -148,22 +144,26 @@ func (obj *PostTextMarkdownToHtml400Response) GetActualInstance() (interface{}) 
 		return obj.PostTextMarkdownToHtml400ResponseOneOf1
 	}
 
+	if obj.PostTextMarkdownToHtml400ResponseOneOf2 != nil {
+		return obj.PostTextMarkdownToHtml400ResponseOneOf2
+	}
+
 	// all schemas are nil
 	return nil
 }
 
 // Get the actual instance value
 func (obj PostTextMarkdownToHtml400Response) GetActualInstanceValue() (interface{}) {
-	if obj.Markdown != nil {
-		return *obj.Markdown
-	}
-
 	if obj.PostTextMarkdownToHtml400ResponseOneOf != nil {
 		return *obj.PostTextMarkdownToHtml400ResponseOneOf
 	}
 
 	if obj.PostTextMarkdownToHtml400ResponseOneOf1 != nil {
 		return *obj.PostTextMarkdownToHtml400ResponseOneOf1
+	}
+
+	if obj.PostTextMarkdownToHtml400ResponseOneOf2 != nil {
+		return *obj.PostTextMarkdownToHtml400ResponseOneOf2
 	}
 
 	// all schemas are nil

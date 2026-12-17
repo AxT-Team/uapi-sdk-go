@@ -140,7 +140,7 @@ func (a *ImageAPIService) GetAvatarGravatarExecute(r ApiGetAvatarGravatarRequest
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"image/png", "application/json"}
+	localVarHTTPHeaderAccepts := []string{"image/*", "application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -211,6 +211,7 @@ type ApiGetImageBingDailyRequest struct {
 	date *string
 	random *bool
 	resolution *string
+	market *string
 	format *string
 }
 
@@ -229,6 +230,12 @@ func (r ApiGetImageBingDailyRequest) Random(random bool) ApiGetImageBingDailyReq
 // 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。
 func (r ApiGetImageBingDailyRequest) Resolution(resolution string) ApiGetImageBingDailyRequest {
 	r.resolution = &resolution
+	return r
+}
+
+// 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。
+func (r ApiGetImageBingDailyRequest) Market(market string) ApiGetImageBingDailyRequest {
+	r.market = &market
 	return r
 }
 
@@ -257,6 +264,8 @@ GetImageBingDaily 获取必应每日壁纸
 ## 参数说明
 `resolution` 默认是 `4k`。
 `format` 默认是 `image`。
+
+> 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetImageBingDailyRequest
@@ -306,6 +315,13 @@ func (a *ImageAPIService) GetImageBingDailyExecute(r ApiGetImageBingDailyRequest
         parameterAddToHeaderOrQuery(localVarQueryParams, "resolution", defaultValue, "form", "")
         r.resolution = &defaultValue
 	}
+	if r.market != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "market", r.market, "form", "")
+	} else {
+        var defaultValue string = "zh-CN"
+        parameterAddToHeaderOrQuery(localVarQueryParams, "market", defaultValue, "form", "")
+        r.market = &defaultValue
+	}
 	if r.format != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "format", r.format, "form", "")
 	} else {
@@ -323,7 +339,7 @@ func (a *ImageAPIService) GetImageBingDailyExecute(r ApiGetImageBingDailyRequest
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"image/jpeg", "application/json"}
+	localVarHTTPHeaderAccepts := []string{"image/webp", "application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -452,6 +468,8 @@ GetImageBingDailyHistory 查询必应壁纸历史
 `resolution` 默认是 `4k`。
 `page` 默认是 `1`，`page_size` 默认是 `30`，最大是 `100`。
 当传了 `date` 以后，`page` 和 `page_size` 不生效。
+
+> 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetImageBingDailyHistoryRequest
@@ -1201,7 +1219,7 @@ func (a *ImageAPIService) PostImageCompressExecute(r ApiPostImageCompressRequest
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"image/png", "application/json"}
+	localVarHTTPHeaderAccepts := []string{"image/*", "application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -1589,7 +1607,6 @@ type ApiPostImageFrombase64Request struct {
 	postImageFrombase64Request *PostImageFrombase64Request
 }
 
-// 
 func (r ApiPostImageFrombase64Request) PostImageFrombase64Request(postImageFrombase64Request PostImageFrombase64Request) ApiPostImageFrombase64Request {
 	r.postImageFrombase64Request = &postImageFrombase64Request
 	return r
@@ -1701,6 +1718,294 @@ func (a *ImageAPIService) PostImageFrombase64Execute(r ApiPostImageFrombase64Req
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v PostImageFrombase64500Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiPostImageMattingRequest struct {
+	ctx context.Context
+	ApiService *ImageAPIService
+	backgroundColor *string
+	featherPx *int32
+	file *os.File
+	imageBase64 *string
+	imageName *string
+	jpegQuality *int32
+	model *string
+	outFormat *string
+	output *string
+	threshold *float32
+	url *string
+}
+
+// 合成的底色。仅在 output&#x3D;background 时生效。
+func (r ApiPostImageMattingRequest) BackgroundColor(backgroundColor string) ApiPostImageMattingRequest {
+	r.backgroundColor = &backgroundColor
+	return r
+}
+
+// 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。
+func (r ApiPostImageMattingRequest) FeatherPx(featherPx int32) ApiPostImageMattingRequest {
+	r.featherPx = &featherPx
+	return r
+}
+
+// 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。
+func (r ApiPostImageMattingRequest) File(file *os.File) ApiPostImageMattingRequest {
+	r.file = file
+	return r
+}
+
+// 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。
+func (r ApiPostImageMattingRequest) ImageBase64(imageBase64 string) ApiPostImageMattingRequest {
+	r.imageBase64 = &imageBase64
+	return r
+}
+
+// 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。
+func (r ApiPostImageMattingRequest) ImageName(imageName string) ApiPostImageMattingRequest {
+	r.imageName = &imageName
+	return r
+}
+
+// JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。
+func (r ApiPostImageMattingRequest) JpegQuality(jpegQuality int32) ApiPostImageMattingRequest {
+	r.jpegQuality = &jpegQuality
+	return r
+}
+
+// 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。
+func (r ApiPostImageMattingRequest) Model(model string) ApiPostImageMattingRequest {
+	r.model = &model
+	return r
+}
+
+// 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。
+func (r ApiPostImageMattingRequest) OutFormat(outFormat string) ApiPostImageMattingRequest {
+	r.outFormat = &outFormat
+	return r
+}
+
+// 输出内容的形态。不传时默认输出 cutout。
+func (r ApiPostImageMattingRequest) Output(output string) ApiPostImageMattingRequest {
+	r.output = &output
+	return r
+}
+
+// alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。
+func (r ApiPostImageMattingRequest) Threshold(threshold float32) ApiPostImageMattingRequest {
+	r.threshold = &threshold
+	return r
+}
+
+// 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。
+func (r ApiPostImageMattingRequest) Url(url string) ApiPostImageMattingRequest {
+	r.url = &url
+	return r
+}
+
+func (r ApiPostImageMattingRequest) Execute() (*PostImageMatting200Response, *http.Response, error) {
+	return r.ApiService.PostImageMattingExecute(r)
+}
+
+/*
+PostImageMatting 图片抠图（背景移除）
+
+还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。
+
+## 功能概述
+只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以：
+- **选择分割模型 (`model`)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。
+- **自定义输出内容 (`output`)**：默认返回一张清爽的透明背景主体图（`cutout`）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（`mask`），或是直接将主体合成到指定的纯色背景上（`background`）。
+- **细节精修**：提供 `threshold` (二值化去半透明) 与 `feather_px` (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。
+
+## 使用须知
+**互斥的图片输入**：为了防止冲突，`file`、`url` 和 `image_base64` 三种输入方式只能选择其中一种进行提交。
+
+**输出格式限制**：如果你指定了输出图片格式为 `jpeg`，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 `output=background`，否则请求会报错。
+
+**大小限制**：单张上传的图片大小上限为 16MB。
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiPostImageMattingRequest
+*/
+func (a *ImageAPIService) PostImageMatting(ctx context.Context) ApiPostImageMattingRequest {
+	return ApiPostImageMattingRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return PostImageMatting200Response
+func (a *ImageAPIService) PostImageMattingExecute(r ApiPostImageMattingRequest) (*PostImageMatting200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *PostImageMatting200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ImageAPIService.PostImageMatting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/image/matting"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.backgroundColor != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "background_color", r.backgroundColor, "", "")
+	}
+	if r.featherPx != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "feather_px", r.featherPx, "", "")
+	}
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
+	if r.imageBase64 != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "image_base64", r.imageBase64, "", "")
+	}
+	if r.imageName != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "image_name", r.imageName, "", "")
+	}
+	if r.jpegQuality != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "jpeg_quality", r.jpegQuality, "", "")
+	}
+	if r.model != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "model", r.model, "", "")
+	}
+	if r.outFormat != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "out_format", r.outFormat, "", "")
+	}
+	if r.output != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "output", r.output, "", "")
+	}
+	if r.threshold != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "threshold", r.threshold, "", "")
+	}
+	if r.url != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "url", r.url, "", "")
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v PostImageMatting400Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 413 {
+			var v PostImageMatting413Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 415 {
+			var v PostImageMatting415Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 502 {
+			var v PostImageMatting502Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
+			var v PostImageMatting503Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2572,7 +2877,7 @@ func (a *ImageAPIService) PostImageSvgExecute(r ApiPostImageSvgRequest) (*os.Fil
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"image/png", "application/json"}
+	localVarHTTPHeaderAccepts := []string{"image/*", "application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)

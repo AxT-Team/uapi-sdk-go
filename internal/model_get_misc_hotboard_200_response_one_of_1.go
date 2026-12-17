@@ -17,7 +17,7 @@ import (
 // checks if the GetMiscHotboard200ResponseOneOf1 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GetMiscHotboard200ResponseOneOf1{}
 
-// GetMiscHotboard200ResponseOneOf1 struct for GetMiscHotboard200ResponseOneOf1
+// GetMiscHotboard200ResponseOneOf1 搜索模式
 type GetMiscHotboard200ResponseOneOf1 struct {
 	// 匹配到的结果数量。
 	Count *int32 `json:"count,omitempty"`

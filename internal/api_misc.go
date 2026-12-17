@@ -51,7 +51,10 @@ GetHistoryProgrammer 程序员历史事件
 想查看程序员历史上某个特定日期发生的大事件？指定月份和日期，我们就能告诉你！
 
 ## 功能概述
-通过指定月份和日期，获取该日发生的程序员相关历史事件。同样使用AI智能筛选，确保事件的相关性和重要性。
+这是一个“历史上的今天”接口：按你指定的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，年份不作为查询条件。
+
+## 数据范围
+收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetHistoryProgrammerRequest
@@ -194,7 +197,10 @@ GetHistoryProgrammerToday 程序员历史上的今天
 想知道程序员历史上的今天发生了什么大事吗？这个接口告诉你答案！
 
 ## 功能概述
-我们使用AI智能筛选从海量历史事件中挑选出与程序员、计算机科学相关的重要事件。每个事件都经过重要性评分和相关性评分，确保内容质量。
+这是一个“历史上的今天”接口：按服务器当天的月-日（`MM-DD`）索引，返回历史上各个年份在这一天发生的程序员与计算机领域事件集合，并非只返回今年发生的事件。
+
+## 数据范围
+收录自 1940 年代至今计算机、互联网与开源领域的重大历史事件，并持续收录近期里程碑，包括 2020 年以来的大模型与 AI 突破、知名开源项目与编程语言的重大版本、重要操作系统发布，以及知名漏洞披露和互联网故障等事件。每个事件都带有分类、标签和重要性评分。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetHistoryProgrammerTodayRequest
@@ -496,6 +502,7 @@ type ApiGetMiscHolidayCalendarRequest struct {
 	year *string
 	timezone *string
 	holidayType *string
+	region *string
 	includeNearby *bool
 	nearbyLimit *int32
 	excludePast *bool
@@ -528,6 +535,12 @@ func (r ApiGetMiscHolidayCalendarRequest) Timezone(timezone string) ApiGetMiscHo
 // 节日筛选类型，默认 all。
 func (r ApiGetMiscHolidayCalendarRequest) HolidayType(holidayType string) ApiGetMiscHolidayCalendarRequest {
 	r.holidayType = &holidayType
+	return r
+}
+
+// 节假日地区，默认 CN（中国大陆）。传 HK 返回香港公众假期，目前覆盖 2025 至 2027 年。timezone 不会切换地区，查询香港假期需显式传 region&#x3D;HK。
+func (r ApiGetMiscHolidayCalendarRequest) Region(region string) ApiGetMiscHolidayCalendarRequest {
+	r.region = &region
 	return r
 }
 
@@ -620,6 +633,13 @@ func (a *MiscAPIService) GetMiscHolidayCalendarExecute(r ApiGetMiscHolidayCalend
         var defaultValue string = "all"
         parameterAddToHeaderOrQuery(localVarQueryParams, "holiday_type", defaultValue, "form", "")
         r.holidayType = &defaultValue
+	}
+	if r.region != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "region", r.region, "form", "")
+	} else {
+        var defaultValue string = "CN"
+        parameterAddToHeaderOrQuery(localVarQueryParams, "region", defaultValue, "form", "")
+        r.region = &defaultValue
 	}
 	if r.includeNearby != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "include_nearby", r.includeNearby, "form", "")
@@ -775,6 +795,9 @@ GetMiscHotboard 查询热榜
 
 ### 搜索模式
 传 `type` + `keyword` + `time_start` + `time_end` 参数，在指定历史时间范围内搜索包含关键词的热榜条目。可选传 `limit` 限制返回数量。
+
+> [!NOTE]
+> 返回的 `update_time` 统一为 UTC 时间，采用 ISO 8601 格式并以 `Z` 结尾（例如 `2026-03-20T21:39:16.000Z`）。如需按北京时间展示，请自行 +8 小时。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetMiscHotboardRequest
@@ -1343,7 +1366,7 @@ GetMiscPhoneinfo 查询手机归属地
 想知道一个手机号码来自哪里？是移动、联通还是电信？这个接口可以告诉你答案。
 
 ## 功能概述
-提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）以及所属的运营商信息。
+提供一个国内的手机号码，我们会查询并返回它的归属地（省份和城市）、所属的运营商信息，以及归属城市的电话区号（`area_code`）。
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetMiscPhoneinfoRequest
@@ -2025,6 +2048,7 @@ type ApiGetMiscTrackingQueryRequest struct {
 	trackingNumber *string
 	carrierCode *string
 	phone *string
+	refresh *bool
 }
 
 // 快递单号，通常是一串10-20位的数字或字母数字组合。
@@ -2042,6 +2066,12 @@ func (r ApiGetMiscTrackingQueryRequest) CarrierCode(carrierCode string) ApiGetMi
 // 收件人手机尾号，4位数字（可选）。部分快递公司需要验证手机尾号才能查询详细物流信息。
 func (r ApiGetMiscTrackingQueryRequest) Phone(phone string) ApiGetMiscTrackingQueryRequest {
 	r.phone = &phone
+	return r
+}
+
+// 是否重新获取最新物流信息。
+func (r ApiGetMiscTrackingQueryRequest) Refresh(refresh bool) ApiGetMiscTrackingQueryRequest {
+	r.refresh = &refresh
 	return r
 }
 
@@ -2103,6 +2133,13 @@ func (a *MiscAPIService) GetMiscTrackingQueryExecute(r ApiGetMiscTrackingQueryRe
 	}
 	if r.phone != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "phone", r.phone, "form", "")
+	}
+	if r.refresh != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "refresh", r.refresh, "form", "")
+	} else {
+        var defaultValue bool = false
+        parameterAddToHeaderOrQuery(localVarQueryParams, "refresh", defaultValue, "form", "")
+        r.refresh = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2222,7 +2259,7 @@ func (r ApiGetMiscWeatherRequest) Hourly(hourly bool) ApiGetMiscWeatherRequest {
 	return r
 }
 
-// 返回分钟级降水预报（仅国内城市），精确到2分钟。
+// 返回分钟级降水预报。国内城市精确到2分钟，国际城市通常为15分钟粒度，实际间隔以 granularity_minutes 字段为准。
 func (r ApiGetMiscWeatherRequest) Minutely(minutely bool) ApiGetMiscWeatherRequest {
 	r.minutely = &minutely
 	return r
@@ -2261,7 +2298,7 @@ GetMiscWeather 查询天气
 - `extended=true`：扩展气象字段（体感温度、能见度、气压、紫外线、空气质量及污染物分项数据）
 - `forecast=true`：多天预报（最多7天，会额外返回每天的最高温度、最低温度，以及日出日落、风速等详细数据）
 - `hourly=true`：逐小时预报（24小时）
-- `minutely=true`：分钟级降水预报（仅国内城市，精确到2分钟）
+- `minutely=true`：分钟级降水预报（国内城市精确到2分钟；国际城市通常为15分钟粒度，部分欧洲城市可达5分钟）
 - `indices=true`：18项生活指数（穿衣、紫外线、洗车、运动、花粉等）
 
 ## 天气字段说明
@@ -2741,7 +2778,6 @@ type ApiPostMiscDateDiffRequest struct {
 	postMiscDateDiffRequest *PostMiscDateDiffRequest
 }
 
-// 
 func (r ApiPostMiscDateDiffRequest) PostMiscDateDiffRequest(postMiscDateDiffRequest PostMiscDateDiffRequest) ApiPostMiscDateDiffRequest {
 	r.postMiscDateDiffRequest = &postMiscDateDiffRequest
 	return r

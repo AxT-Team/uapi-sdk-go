@@ -134,7 +134,6 @@ func (r ApiPostAiTranslateRequest) TargetLang(targetLang string) ApiPostAiTransl
 	return r
 }
 
-// 
 func (r ApiPostAiTranslateRequest) PostAiTranslateRequest(postAiTranslateRequest PostAiTranslateRequest) ApiPostAiTranslateRequest {
 	r.postAiTranslateRequest = &postAiTranslateRequest
 	return r
@@ -261,6 +260,17 @@ func (a *TranslateAPIService) PostAiTranslateExecute(r ApiPostAiTranslateRequest
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v PostAiTranslate422Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v PostAiTranslate429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -303,7 +313,6 @@ type ApiPostTranslateStreamRequest struct {
 	postTranslateStreamRequest *PostTranslateStreamRequest
 }
 
-// 
 func (r ApiPostTranslateStreamRequest) PostTranslateStreamRequest(postTranslateStreamRequest PostTranslateStreamRequest) ApiPostTranslateStreamRequest {
 	r.postTranslateStreamRequest = &postTranslateStreamRequest
 	return r
@@ -457,7 +466,6 @@ func (r ApiPostTranslateTextRequest) ToLang(toLang string) ApiPostTranslateTextR
 	return r
 }
 
-// 
 func (r ApiPostTranslateTextRequest) PostTranslateTextRequest(postTranslateTextRequest PostTranslateTextRequest) ApiPostTranslateTextRequest {
 	r.postTranslateTextRequest = &postTranslateTextRequest
 	return r

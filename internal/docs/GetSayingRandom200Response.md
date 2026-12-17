@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Author** | Pointer to **string** | 作者或说话者。 | [optional] 
-**Authorinfo** | Pointer to [**RandomAuthorinfo**](RandomAuthorinfo.md) |  | [optional] 
+**Authorinfo** | Pointer to [**GetSayingRandom200ResponseOneOfAuthorinfo**](GetSayingRandom200ResponseOneOfAuthorinfo.md) |  | [optional] 
 **Category** | Pointer to **string** | 语录分类。 | [optional] 
 **Content** | Pointer to **string** | 语录正文。 | [optional] 
 **ContentLength** | Pointer to **int32** | 正文字数。 | [optional] 
@@ -16,9 +16,9 @@ Name | Type | Description | Notes
 **Uuid** | Pointer to **string** | 语录唯一标识。 | [optional] 
 **CurrentTime** | Pointer to **string** | 仅 moment 模式返回，服务器当前时间，ISO 8601 格式。 | [optional] 
 **Date** | Pointer to **string** | 仅 daily 模式返回，对应日期，格式 YYYY-MM-DD。 | [optional] 
-**Item** | Pointer to [**DailyRecommendMomentItem**](DailyRecommendMomentItem.md) |  | [optional] 
+**Item** | Pointer to [**GetSayingRandom200ResponseOneOf1Item**](GetSayingRandom200ResponseOneOf1Item.md) |  | [optional] 
 **Mode** | Pointer to **string** | 当前运行模式。 | [optional] 
-**Scene** | Pointer to [**DailyRecommendMomentScene**](DailyRecommendMomentScene.md) |  | [optional] 
+**Scene** | Pointer to [**GetSayingRandom200ResponseOneOf1Scene**](GetSayingRandom200ResponseOneOf1Scene.md) |  | [optional] 
 **Seed** | Pointer to **string** | 当次结果的确定性种子。 | [optional] 
 **TimeSegment** | Pointer to **string** | 仅 moment 模式返回，命中的时段标识。 | [optional] 
 
@@ -68,20 +68,20 @@ HasAuthor returns a boolean if a field has been set.
 
 ### GetAuthorinfo
 
-`func (o *GetSayingRandom200Response) GetAuthorinfo() RandomAuthorinfo`
+`func (o *GetSayingRandom200Response) GetAuthorinfo() GetSayingRandom200ResponseOneOfAuthorinfo`
 
 GetAuthorinfo returns the Authorinfo field if non-nil, zero value otherwise.
 
 ### GetAuthorinfoOk
 
-`func (o *GetSayingRandom200Response) GetAuthorinfoOk() (*RandomAuthorinfo, bool)`
+`func (o *GetSayingRandom200Response) GetAuthorinfoOk() (*GetSayingRandom200ResponseOneOfAuthorinfo, bool)`
 
 GetAuthorinfoOk returns a tuple with the Authorinfo field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthorinfo
 
-`func (o *GetSayingRandom200Response) SetAuthorinfo(v RandomAuthorinfo)`
+`func (o *GetSayingRandom200Response) SetAuthorinfo(v GetSayingRandom200ResponseOneOfAuthorinfo)`
 
 SetAuthorinfo sets Authorinfo field to given value.
 
@@ -343,20 +343,20 @@ HasDate returns a boolean if a field has been set.
 
 ### GetItem
 
-`func (o *GetSayingRandom200Response) GetItem() DailyRecommendMomentItem`
+`func (o *GetSayingRandom200Response) GetItem() GetSayingRandom200ResponseOneOf1Item`
 
 GetItem returns the Item field if non-nil, zero value otherwise.
 
 ### GetItemOk
 
-`func (o *GetSayingRandom200Response) GetItemOk() (*DailyRecommendMomentItem, bool)`
+`func (o *GetSayingRandom200Response) GetItemOk() (*GetSayingRandom200ResponseOneOf1Item, bool)`
 
 GetItemOk returns a tuple with the Item field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetItem
 
-`func (o *GetSayingRandom200Response) SetItem(v DailyRecommendMomentItem)`
+`func (o *GetSayingRandom200Response) SetItem(v GetSayingRandom200ResponseOneOf1Item)`
 
 SetItem sets Item field to given value.
 
@@ -393,20 +393,20 @@ HasMode returns a boolean if a field has been set.
 
 ### GetScene
 
-`func (o *GetSayingRandom200Response) GetScene() DailyRecommendMomentScene`
+`func (o *GetSayingRandom200Response) GetScene() GetSayingRandom200ResponseOneOf1Scene`
 
 GetScene returns the Scene field if non-nil, zero value otherwise.
 
 ### GetSceneOk
 
-`func (o *GetSayingRandom200Response) GetSceneOk() (*DailyRecommendMomentScene, bool)`
+`func (o *GetSayingRandom200Response) GetSceneOk() (*GetSayingRandom200ResponseOneOf1Scene, bool)`
 
 GetSceneOk returns a tuple with the Scene field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetScene
 
-`func (o *GetSayingRandom200Response) SetScene(v DailyRecommendMomentScene)`
+`func (o *GetSayingRandom200Response) SetScene(v GetSayingRandom200ResponseOneOf1Scene)`
 
 SetScene sets Scene field to given value.
 

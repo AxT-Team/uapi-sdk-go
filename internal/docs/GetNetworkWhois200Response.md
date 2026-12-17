@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Registered** | Pointer to **bool** | 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。 | [optional] 
 **Whois** | Pointer to **map[string]interface{}** | 结构化 WHOIS 信息，返回经过解析的 JSON 对象，通常包含域名信息、注册商信息、注册人信息以及注册日期、更新时间、到期时间等字段。 有些字段会因域名注册局和隐私保护设置而有所不同噢。 | [optional] 
 
 ## Methods
@@ -24,6 +25,31 @@ will change when the set of required properties is changed
 NewGetNetworkWhois200ResponseWithDefaults instantiates a new GetNetworkWhois200Response object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetRegistered
+
+`func (o *GetNetworkWhois200Response) GetRegistered() bool`
+
+GetRegistered returns the Registered field if non-nil, zero value otherwise.
+
+### GetRegisteredOk
+
+`func (o *GetNetworkWhois200Response) GetRegisteredOk() (*bool, bool)`
+
+GetRegisteredOk returns a tuple with the Registered field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRegistered
+
+`func (o *GetNetworkWhois200Response) SetRegistered(v bool)`
+
+SetRegistered sets Registered field to given value.
+
+### HasRegistered
+
+`func (o *GetNetworkWhois200Response) HasRegistered() bool`
+
+HasRegistered returns a boolean if a field has been set.
 
 ### GetWhois
 

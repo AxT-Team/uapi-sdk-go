@@ -17,7 +17,7 @@ import (
 // checks if the PostImageOcr400ResponseOneOf type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PostImageOcr400ResponseOneOf{}
 
-// PostImageOcr400ResponseOneOf struct for PostImageOcr400ResponseOneOf
+// PostImageOcr400ResponseOneOf 缺少图片来源
 type PostImageOcr400ResponseOneOf struct {
 	Code *string `json:"code,omitempty"`
 	Message *string `json:"message,omitempty"`

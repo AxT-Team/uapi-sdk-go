@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**PostImageCompress**](ImageAPI.md#PostImageCompress) | **Post** /image/compress | 无损压缩图片
 [**PostImageDecode**](ImageAPI.md#PostImageDecode) | **Post** /image/decode | 解码并缩放图片
 [**PostImageFrombase64**](ImageAPI.md#PostImageFrombase64) | **Post** /image/frombase64 | 通过Base64编码上传图片
+[**PostImageMatting**](ImageAPI.md#PostImageMatting) | **Post** /image/matting | 图片抠图（背景移除）
 [**PostImageMotou**](ImageAPI.md#PostImageMotou) | **Post** /image/motou | 生成摸摸头GIF
 [**PostImageNsfw**](ImageAPI.md#PostImageNsfw) | **Post** /image/nsfw | 图片敏感检测
 [**PostImageOcr**](ImageAPI.md#PostImageOcr) | **Post** /image/ocr | 通用 OCR 文字识别
@@ -88,7 +89,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: image/png, application/json
+- **Accept**: image/*, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -97,7 +98,7 @@ No authorization required
 
 ## GetImageBingDaily
 
-> *os.File GetImageBingDaily(ctx).Date(date).Random(random).Resolution(resolution).Format(format).Execute()
+> *os.File GetImageBingDaily(ctx).Date(date).Random(random).Resolution(resolution).Market(market).Format(format).Execute()
 
 获取必应每日壁纸
 
@@ -119,11 +120,12 @@ func main() {
 	date := "date_example" // string | 壁纸日期，格式是 `YYYY-MM-DD`。不传时返回当天壁纸。 (optional)
 	random := true // bool | 是否每次请求随机返回一张历史壁纸。传 `true` 时生效；不能和 `date` 同时使用。不传或传 `false` 时保持默认当天/指定日期逻辑。 (optional) (default to false)
 	resolution := "4k" // string | 返回图片的目标分辨率。可以传 `4k` 或 `1080`，不传时默认是 `4k`。 (optional) (default to "4k")
+	market := "market_example" // string | 壁纸地区。不传时默认 `zh-CN`。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 `random` 同时使用；副标题、说明文案和问答信息可能为空。 (optional) (default to "zh-CN")
 	format := "format_example" // string | 响应格式。可以传 `image`、`json` 或 `redirect`。不传时默认是 `image`。 (optional) (default to "image")
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ImageAPI.GetImageBingDaily(context.Background()).Date(date).Random(random).Resolution(resolution).Format(format).Execute()
+	resp, r, err := apiClient.ImageAPI.GetImageBingDaily(context.Background()).Date(date).Random(random).Resolution(resolution).Market(market).Format(format).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ImageAPI.GetImageBingDaily``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -147,6 +149,7 @@ Name | Type | Description  | Notes
  **date** | **string** | 壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 | 
  **random** | **bool** | 是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 | [default to false]
  **resolution** | **string** | 返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 | [default to &quot;4k&quot;]
+ **market** | **string** | 壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 | [default to &quot;zh-CN&quot;]
  **format** | **string** | 响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 | [default to &quot;image&quot;]
 
 ### Return type
@@ -160,7 +163,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: image/jpeg, application/json
+- **Accept**: image/webp, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -512,7 +515,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
-- **Accept**: image/png, application/json
+- **Accept**: image/*, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -662,6 +665,92 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## PostImageMatting
+
+> PostImageMatting200Response PostImageMatting(ctx).BackgroundColor(backgroundColor).FeatherPx(featherPx).File(file).ImageBase64(imageBase64).ImageName(imageName).JpegQuality(jpegQuality).Model(model).OutFormat(outFormat).Output(output).Threshold(threshold).Url(url).Execute()
+
+图片抠图（背景移除）
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	backgroundColor := "backgroundColor_example" // string | 合成的底色。仅在 output=background 时生效。 (optional)
+	featherPx := int32(56) // int32 | 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)
+	file := os.NewFile(1234, "some_file") // *os.File | 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)
+	imageBase64 := "imageBase64_example" // string | 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)
+	imageName := "imageName_example" // string | 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)
+	jpegQuality := int32(56) // int32 | JPEG 压缩质量，范围 1 到 100。仅在 out_format=jpeg 时才生效。 (optional)
+	model := "model_example" // string | 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional) (default to "general")
+	outFormat := "outFormat_example" // string | 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional) (default to "png")
+	output := "output_example" // string | 输出内容的形态。不传时默认输出 cutout。 (optional) (default to "cutout")
+	threshold := float32(8.14) // float32 | alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)
+	url := "url_example" // string | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ImageAPI.PostImageMatting(context.Background()).BackgroundColor(backgroundColor).FeatherPx(featherPx).File(file).ImageBase64(imageBase64).ImageName(imageName).JpegQuality(jpegQuality).Model(model).OutFormat(outFormat).Output(output).Threshold(threshold).Url(url).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ImageAPI.PostImageMatting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PostImageMatting`: PostImageMatting200Response
+	fmt.Fprintf(os.Stdout, "Response from `ImageAPI.PostImageMatting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPostImageMattingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **backgroundColor** | **string** | 合成的底色。仅在 output&#x3D;background 时生效。 | 
+ **featherPx** | **int32** | 对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 | 
+ **file** | ***os.File** | 待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 | 
+ **imageBase64** | **string** | 图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 | 
+ **imageName** | **string** | 自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 | 
+ **jpegQuality** | **int32** | JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 | 
+ **model** | **string** | 选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 | [default to &quot;general&quot;]
+ **outFormat** | **string** | 期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 | [default to &quot;png&quot;]
+ **output** | **string** | 输出内容的形态。不传时默认输出 cutout。 | [default to &quot;cutout&quot;]
+ **threshold** | **float32** | alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 | 
+ **url** | **string** | 公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 | 
+
+### Return type
+
+[**PostImageMatting200Response**](PostImageMatting200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1018,7 +1107,7 @@ No authorization required
 ### HTTP request headers
 
 - **Content-Type**: multipart/form-data
-- **Accept**: image/png, application/json
+- **Accept**: image/*, application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

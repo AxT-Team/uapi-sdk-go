@@ -504,7 +504,6 @@ type ApiPostAnswerbookAskRequest struct {
 	postAnswerbookAskRequest *PostAnswerbookAskRequest
 }
 
-// 
 func (r ApiPostAnswerbookAskRequest) PostAnswerbookAskRequest(postAnswerbookAskRequest PostAnswerbookAskRequest) ApiPostAnswerbookAskRequest {
 	r.postAnswerbookAskRequest = &postAnswerbookAskRequest
 	return r
